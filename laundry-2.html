@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Стиральная и сушильная машины Samsung Bespoke AI • Laundry Guide</title>
+<style>
+  :root {
+    --bg-dark: #0b1120;
+    --card-bg: rgba(30, 41, 59, 0.72);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-wash: #38bdf8;
+    --accent-wash-glow: rgba(56, 189, 248, 0.35);
+    --accent-dry: #f59e0b;
+    --accent-dry-glow: rgba(245, 158, 11, 0.35);
+    --accent-green: #10b981;
+    --accent-warn: #fbbf24;
+    --accent-danger: #f43f5e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1e293b 0%, var(--bg-dark) 75%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 16px 16px 40px;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .brand-pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+  }
+
+  .lang-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Mode Switcher Tabs */
+  .tabs-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 6px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    border: none;
+    border-radius: 13px;
+    padding: 11px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.25s ease;
+  }
+
+  .tab-btn.active-wash {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.15));
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.18);
+  }
+
+  .tab-btn.active-dry {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.15));
+    color: #fef3c7;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.18);
+  }
+
+  /* Hero Appliance Card */
+  .hero-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 20px 18px 18px;
+    text-align: center;
+    margin-bottom: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 140px;
+    border-radius: 50%;
+    filter: blur(45px);
+    pointer-events: none;
+    transition: background 0.4s ease;
+  }
+
+  .glow-wash { background: var(--accent-wash-glow); }
+  .glow-dry { background: var(--accent-dry-glow); }
+
+  /* Bespoke 3D Appliance Illustration */
+  .machine-box {
+    width: 92px;
+    height: 118px;
+    margin: 0 auto 10px;
+    background: linear-gradient(160deg, #ffffff 0%, #e2e8f0 100%);
+    border-radius: 16px;
+    padding: 7px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255,255,255,0.9);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .machine-box:active {
+    transform: scale(0.96);
+  }
+
+  .machine-box.turbo {
+    animation: machineShake 0.16s infinite ease-in-out;
+  }
+
+  @keyframes machineShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-1.5px, 0.5px) rotate(-0.6deg); }
+    75% { transform: translate(1.5px, -0.5px) rotate(0.6deg); }
+  }
+
+  .ai-panel {
+    height: 22px;
+    background: #0f172a;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+
+  .ai-led-bar {
+    width: 34px;
+    height: 4px;
+    border-radius: 4px;
+    background: #38bdf8;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-led-bar.dry-led {
+    background: #f59e0b;
+  }
+
+  .ai-led-bar::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: ledSweep 2s infinite linear;
+  }
+
+  @keyframes ledSweep {
+    100% { left: 100%; }
+  }
+
+  .ai-dial {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    background: #1e293b;
+  }
+
+  .drum-outer {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1e293b, #090d16);
+    padding: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drum-glass {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #0c192c;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+
+  /* Wash Water Animation */
+  .water-wave {
+    position: absolute;
+    bottom: -10%;
+    left: -50%;
+    width: 200%;
+    height: 65%;
+    background: rgba(56, 189, 248, 0.55);
+    border-radius: 42%;
+    animation: waveSpin 3.2s infinite linear;
+  }
+
+  .water-wave.wave2 {
+    background: rgba(14, 165, 233, 0.45);
+    border-radius: 38%;
+    animation: waveSpin 2.2s infinite linear reverse;
+  }
+
+  .machine-box.turbo .water-wave {
+    animation-duration: 0.65s;
+  }
+
+  @keyframes waveSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    animation: bubbleRise 2.2s infinite ease-in;
+  }
+
+  @keyframes bubbleRise {
+    0% { transform: translateY(25px) scale(0.5); opacity: 0; }
+    50% { opacity: 0.9; }
+    100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+  }
+
+  /* Dry Vortex Animation */
+  .dry-vortex {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 3px dashed rgba(251, 191, 36, 0.75);
+    animation: vortexSpin 3s infinite linear;
+  }
+
+  .dry-vortex-inner {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 2.5px dotted rgba(245, 158, 11, 0.9);
+    animation: vortexSpin 1.8s infinite linear reverse;
+  }
+
+  .machine-box.turbo .dry-vortex {
+    animation-duration: 0.55s;
+  }
+
+  .machine-box.turbo .dry-vortex-inner {
+    animation-duration: 0.4s;
+  }
+
+  @keyframes vortexSpin {
+    100% { transform: rotate(360deg); }
+  }
+
+  .tap-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 999px;
+    height: 7px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+  }
+
+  .progress-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  /* Alert Banner (Auto Dispense / Do Not Dry) */
+  .alert-banner {
+    border-radius: 18px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .alert-dispense {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.08));
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fef3c7;
+  }
+
+  .alert-danger {
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(225, 29, 72, 0.08));
+    border: 1px solid rgba(244, 63, 94, 0.42);
+    color: #ffe4e6;
+  }
+
+  .alert-icon {
+    font-size: 20px;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  /* Step Cards */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    animation: cardFadeUp 0.4s ease backwards;
+  }
+
+  .step-card:nth-child(1) { animation-delay: 0.04s; }
+  .step-card:nth-child(2) { animation-delay: 0.09s; }
+  .step-card:nth-child(3) { animation-delay: 0.14s; }
+  .step-card:nth-child(4) { animation-delay: 0.19s; }
+
+  @keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-card.priority-step {
+    border-color: rgba(251, 191, 36, 0.42);
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(69, 39, 10, 0.24));
+  }
+
+  .step-card.done {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .step-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .priority-step .step-icon-wrap {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.35);
+    animation: gentleWiggle 2.6s infinite ease-in-out;
+  }
+
+  @keyframes gentleWiggle {
+    0%, 82%, 100% { transform: rotate(0deg); }
+    86% { transform: rotate(-8deg); }
+    92% { transform: rotate(8deg); }
+    96% { transform: rotate(-4deg); }
+  }
+
+  .step-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-header-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .step-num {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-wash);
+  }
+
+  .dry-mode .step-num {
+    color: var(--accent-dry);
+  }
+
+  .badge-important {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(251, 191, 36, 0.2);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+
+  .step-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+
+  .step-card.done .step-title {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    color: transparent;
+  }
+
+  .step-card.done .check-circle {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #fff;
+  }
+
+  /* Animated Touch Panel Mini Strip */
+  .touch-panel-box {
+    margin-top: 11px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .touch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .touch-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    position: relative;
+  }
+
+  .pulse-power {
+    animation: pulseRingBlue 2.2s infinite;
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+
+  .pulse-start {
+    animation: pulseRingGreen 2.2s infinite 0.7s;
+    border-color: #10b981;
+    color: #10b981;
+  }
+
+  @keyframes pulseRingBlue {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
+  }
+
+  @keyframes pulseRingGreen {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  }
+
+  .touch-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    line-height: 1.2;
+  }
+
+  .touch-arrow {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Hold 2s Trainer Button */
+  .hold-trainer {
+    margin-top: 10px;
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(15, 23, 42, 0.9);
+    color: #e0f2fe;
+    font-size: 13px;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  .dry-mode .hold-trainer {
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fef3c7;
+  }
+
+  .hold-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, #0284c7, #10b981);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .dry-mode .hold-fill {
+    background: linear-gradient(90deg, #d97706, #10b981);
+  }
+
+  .hold-text {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Lint Filter Visual Box */
+  .filter-visual {
+    margin-top: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .filter-anim-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .filter-mesh {
+    animation: filterPull 2.4s infinite ease-in-out;
+  }
+
+  @keyframes filterPull {
+    0%, 100% { transform: translateY(2px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .filter-note {
+    font-size: 12px;
+    color: #fde68a;
+    line-height: 1.35;
+  }
+
+  /* Completion Banner */
+  .complete-banner {
+    display: none;
+    margin-top: 14px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #a7f3d0;
+    animation: cardFadeUp 0.35s ease;
+  }
+
+  .complete-banner.visible {
+    display: block;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="appRoot">
+  <div class="top-bar">
+    <div class="brand-pill">SAMSUNG BESPOKE AI</div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN / RU</button>
+  </div>
+
+  <div class="tabs-wrap">
+    <button class="tab-btn active-wash" id="tabWash" onclick="switchMode('wash')">
+      <span>🫧</span>
+      <span id="tabWashLabel">Стиральная</span>
+    </button>
+    <button class="tab-btn" id="tabDry" onclick="switchMode('dry')">
+      <span>🌬️</span>
+      <span id="tabDryLabel">Сушильная</span>
+    </button>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-glow glow-wash" id="heroGlow"></div>
+
+    <div class="machine-box" id="machineBox" onclick="triggerTurbo()">
+      <div class="ai-panel">
+        <div class="ai-led-bar" id="aiLedBar"></div>
+        <div class="ai-dial"></div>
+      </div>
+      <div class="drum-outer">
+        <div class="drum-glass" id="drumVisual">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="tap-hint" id="tapHint">Нажмите на барабан, чтобы проверить работу</div>
+    <h1 class="hero-title" id="heroTitle">Стиральная машина</h1>
+    <div class="hero-sub" id="heroSub">Краткий гид для гостей • 4 простых шага</div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">Выполнено: 0 из 4</div>
+  </div>
+
+  <div id="alertContainer"></div>
+
+  <div class="steps-list" id="stepsContainer"></div>
+
+  <div class="complete-banner" id="completeBanner">
+    🎉 Отлично! Все шаги выполнены. Приятного отдыха!
+  </div>
+
+  <div class="footer-note" id="footerNote">
+    Отметки сбрасываются автоматически через 5 минут
+  </div>
+</div>
+
+<script>
+  const DATA = {
+    wash: {
+      ru: {
+        tab: "Стиральная",
+        tapHint: "Нажмите на барабан, чтобы проверить отжим",
+        title: "Стиральная машина",
+        sub: "Краткий гид для гостей • 4 простых шага",
+        progress: (d, t) => `Выполнено: ${d} из ${t}`,
+        alertType: "dispense",
+        alertIcon: "🧴",
+        alertText: "<b>Автодозирование геля:</b> ничего заливать и засыпать в лоток не нужно! Гель и кондиционер уже заправлены и подаются машиной автоматически.",
+        complete: "🎉 Все шаги выполнены! После стирки оставьте дверцу приоткрытой.",
+        footer: "Отметки сбрасываются автоматически через 5 минут",
+        steps: [
+          {
+            icon: "👖",
+            priority: true,
+            badge: "Важно • Шаг 1",
+            title: "Проверьте карманы и застегните молнии",
+            desc: "Уберите из карманов монеты, ключи, салфетки и мелкие предметы. Очистите вещи от песка и сильных загрязнений, застегните все молнии и пуговицы."
+          },
+          {
+            icon: "👕",
+            title: "Загрузите бельё и закройте дверцу",
+            desc: "Не набивайте барабан слишком плотно (оставьте сверху место шириной с ладонь). Убедитесь, что край одежды не зажат дверцей."
+          },
+          {
+            icon: "🎛️",
+            hasTouchPanel: true,
+            powerLabel: "1. Питание",
+            dialLabel: "2. Режим",
+            startLabel: "3. Старт (2 сек)",
+            trainerIdle: "Зажмите на 2 сек для тренировки запуска",
+            trainerHolding: "Удерживайте...",
+            trainerDone: "Запущено! Отлично 👌",
+            title: "Включите, выберите режим и удерживайте Старт",
+            desc: "Коснитесь кнопки питания (⏻), поверните шайбу на нужную программу (например, «Хлопок» или «Быстрая 15'»), затем нажмите и удерживайте сенсор «Старт/Пауза» 2–3 секунды."
+          },
+          {
+            icon: "🚪",
+            title: "После стирки оставьте дверцу приоткрытой",
+            desc: "Когда цикл завершится и замок щёлкнет, достаньте вещи и оставьте люк слегка приоткрытым для проветривания барабана."
+          }
+        ]
+      },
+      en: {
+        tab: "Washer",
+        tapHint: "Tap the drum to test spin animation",
+        title: "Washing Machine",
+        sub: "Quick Guest Guide • 4 Easy Steps",
+        progress: (d, t) => `Completed: ${d} of ${t}`,
+        alertType: "dispense",
+        alertIcon: "🧴",
+        alertText: "<b>Auto Dispense System:</b> Do NOT pour detergent or softener into the drawer! Both are already pre-filled and dispensed automatically.",
+        complete: "🎉 All steps done! Please leave the door slightly ajar after washing.",
+        footer: "Checklist resets automatically after 5 minutes",
+        steps: [
+          {
+            icon: "👖",
+            priority: true,
+            badge: "Important • Step 1",
+            title: "Check pockets & zip up zippers",
+            desc: "Remove coins, keys, tissues, and small items from all pockets. Brush off dirt or sand, and close all zippers, hooks, and buttons."
+          },
+          {
+            icon: "👕",
+            title: "Load laundry & close the door",
+            desc: "Do not overload the drum (leave a hand's width of space at the top). Make sure no fabric is caught in the door seal."
+          },
+          {
+            icon: "🎛️",
+            hasTouchPanel: true,
+            powerLabel: "1. Power",
+            dialLabel: "2. Cycle",
+            startLabel: "3. Hold 2s",
+            trainerIdle: "Press & hold for 2s to practice start",
+            trainerHolding: "Keep holding...",
+            trainerDone: "Started! Great job 👌",
+            title: "Power on, select cycle & hold Start",
+            desc: "Tap Power (⏻), turn the dial to choose a cycle (e.g., Cotton or Quick Wash 15'), then press and hold the Start/Pause touch sensor for 2–3 seconds."
+          },
+          {
+            icon: "🚪",
+            title: "Leave the door slightly open after use",
+            desc: "Once the cycle finishes and unlocks, take out your laundry and leave the door slightly ajar to let the drum air out."
+          }
+        ]
+      }
+    },
+    dry: {
+      ru: {
+        tab: "Сушильная",
+        tapHint: "Нажмите на барабан, чтобы проверить обдув",
+        title: "Сушильная машина",
+        sub: "Краткий гид для гостей • 4 простых шага",
+        progress: (d, t) => `Выполнено: ${d} из ${t}`,
+        alertType: "danger",
+        alertIcon: "🚫",
+        alertText: "<b>Что нельзя сушить:</b> шерсть, шёлк, пуховики с мембраной, обувь, вещи с резиновыми принтами/пайетками и одежду со следами растворителей.",
+        complete: "🎉 Все шаги выполнены! Спасибо, что очистили фильтр после сушки.",
+        footer: "Отметки сбрасываются автоматически через 5 минут",
+        steps: [
+          {
+            icon: "👖",
+            priority: true,
+            badge: "Важно • Шаг 1",
+            title: "Проверьте карманы, очистите вещи и застегните молнии",
+            desc: "Убедитесь, что в карманах не осталось зажигалок, монет, салфеток и посторонних предметов. Очистите вещи от загрязнений и застегните все молнии и пуговицы."
+          },
+          {
+            icon: "🧺",
+            title: "Загрузите отжатое бельё и расправьте вещи",
+            desc: "Переложите бельё после отжима в стиральной машине, слегка встряхните вещи, чтобы они не скручивались, и плотно закройте дверцу."
+          },
+          {
+            icon: "🔥",
+            hasTouchPanel: true,
+            powerLabel: "1. Питание",
+            dialLabel: "2. Режим",
+            startLabel: "3. Старт (2 сек)",
+            trainerIdle: "Зажмите на 2 сек для тренировки запуска",
+            trainerHolding: "Удерживайте...",
+            trainerDone: "Сушка запущена! 👌",
+            title: "Включите, выберите режим и удерживайте Старт",
+            desc: "Коснитесь кнопки питания (⏻), поверните шайбу на нужную программу (например, «Хлопок» или «Смешанные ткани»), затем удерживайте сенсор «Старт/Пауза» 2–3 секунды."
+          },
+          {
+            icon: "🧹",
+            hasFilter: true,
+            filterNote: "Потяните фильтр вверх из нижней рамки дверцы, раскройте его и снимите ворс рукой.",
+            title: "Очистите ворсовый фильтр после выгрузки белья",
+            desc: "Когда цикл сушки полностью завершится и вы достанете высушенное бельё, извлеките сетчатый фильтр в проёме дверцы и очистите его от ворса."
+          }
+        ]
+      },
+      en: {
+        tab: "Dryer",
+        tapHint: "Tap the drum to test airflow animation",
+        title: "Tumble Dryer",
+        sub: "Quick Guest Guide • 4 Easy Steps",
+        progress: (d, t) => `Completed: ${d} of ${t}`,
+        alertType: "danger",
+        alertIcon: "🚫",
+        alertText: "<b>Do NOT dry:</b> wool, silk, membrane jackets, shoes, items with rubber prints/sequins, or clothes stained with flammable liquids.",
+        complete: "🎉 All steps done! Thank you for cleaning the lint filter.",
+        footer: "Checklist resets automatically after 5 minutes",
+        steps: [
+          {
+            icon: "👖",
+            priority: true,
+            badge: "Important • Step 1",
+            title: "Check pockets, clean items & zip up zippers",
+            desc: "Make sure no lighters, coins, tissues, or foreign objects remain in pockets. Brush off any dirt and close all zippers and buttons."
+          },
+          {
+            icon: "🧺",
+            title: "Load spun laundry & shake items loose",
+            desc: "Place well-spun laundry into the dryer, shake items gently so they don't tangle, and close the door firmly."
+          },
+          {
+            icon: "🔥",
+            hasTouchPanel: true,
+            powerLabel: "1. Power",
+            dialLabel: "2. Cycle",
+            startLabel: "3. Hold 2s",
+            trainerIdle: "Press & hold for 2s to practice start",
+            trainerHolding: "Keep holding...",
+            trainerDone: "Drying started! 👌",
+            title: "Power on, select cycle & hold Start",
+            desc: "Tap Power (⏻), turn the dial to choose a drying program (e.g., Cotton or Mixed Load), then press and hold Start/Pause for 2–3 seconds."
+          },
+          {
+            icon: "🧹",
+            hasFilter: true,
+            filterNote: "Pull the filter straight up from the bottom of the door opening, open it, and wipe off the lint.",
+            title: "Clean the lint filter after taking out dried clothes",
+            desc: "Once the drying cycle ends and you take out the dried laundry, pull out the mesh lint filter inside the door rim and remove the lint."
+          }
+        ]
+      }
+    }
+  };
+
+  const STORAGE_KEY = "samsung_laundry_unified_v1";
+  const RESET_MS = 5 * 60 * 1000;
+
+  let currentMode = "wash";
+  let currentLang = "ru";
+  let state = {
+    wash: [false, false, false, false],
+    dry: [false, false, false, false],
+    trainerDone: { wash: false, dry: false },
+    startedAt: null
+  };
+
+  function loadState() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.startedAt && (Date.now() - parsed.startedAt > RESET_MS)) {
+          resetAllState();
+        } else {
+          state = Object.assign(state, parsed);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      if (!state.startedAt) state.startedAt = Date.now();
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function resetAllState() {
+    state = {
+      wash: [false, false, false, false],
+      dry: [false, false, false, false],
+      trainerDone: { wash: false, dry: false },
+      startedAt: null
+    };
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    render();
+  }
+
+  setInterval(() => {
+    if (state.startedAt && (Date.now() - state.startedAt > RESET_MS)) {
+      resetAllState();
+    }
+  }, 15000);
+
+  function switchMode(mode) {
+    currentMode = mode;
+    render();
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === "ru" ? "en" : "ru";
+    render();
+  }
+
+  function toggleStep(idx) {
+    state[currentMode][idx] = !state[currentMode][idx];
+    saveState();
+    render();
+  }
+
+  let turboTimeout = null;
+  function triggerTurbo() {
+    const box = document.getElementById("machineBox");
+    box.classList.add("turbo");
+    clearTimeout(turboTimeout);
+    turboTimeout = setTimeout(() => {
+      box.classList.remove("turbo");
+    }, 2200);
+  }
+
+  // Hold 2s Trainer Logic
+  let holdTimer = null;
+  let holdAnimFrame = null;
+  let holdStartTime = 0;
+  const HOLD_DURATION = 2000;
+
+  function startHold(e) {
+    if (e && e.cancelable) e.preventDefault();
+    if (e) e.stopPropagation();
+
+    const fill = document.getElementById("holdFill");
+    const text = document.getElementById("holdText");
+    if (!fill || !text) return;
+
+    const copy = DATA[currentMode][currentLang];
+    const stepObj = copy.steps[2];
+    text.textContent = stepObj.trainerHolding;
+    holdStartTime = performance.now();
+
+    function tick(now) {
+      const elapsed = now - holdStartTime;
+      const pct = Math.min(100, (elapsed / HOLD_DURATION) * 100);
+      fill.style.width = pct + "%";
+      if (pct < 100) {
+        holdAnimFrame = requestAnimationFrame(tick);
+      } else {
+        completeHold();
+      }
+    }
+    holdAnimFrame = requestAnimationFrame(tick);
+  }
+
+  function cancelHold(e) {
+    if (e) e.stopPropagation();
+    cancelAnimationFrame(holdAnimFrame);
+    const fill = document.getElementById("holdFill");
+    const text = document.getElementById("holdText");
+    if (!fill || !text) return;
+
+    const copy = DATA[currentMode][currentLang];
+    const stepObj = copy.steps[2];
+    if (!state.trainerDone[currentMode]) {
+      fill.style.width = "0%";
+      text.textContent = stepObj.trainerIdle;
+    }
+  }
+
+  function completeHold() {
+    state.trainerDone[currentMode] = true;
+    state[currentMode][2] = true;
+    saveState();
+    triggerTurbo();
+    render();
+  }
+
+  function render() {
+    const root = document.getElementById("appRoot");
+    const copy = DATA[currentMode][currentLang];
+    const isDry = currentMode === "dry";
+
+    root.className = isDry ? "container dry-mode" : "container";
+
+    // Tabs
+    document.getElementById("tabWashLabel").textContent = DATA.wash[currentLang].tab;
+    document.getElementById("tabDryLabel").textContent = DATA.dry[currentLang].tab;
+    document.getElementById("tabWash").className = isDry ? "tab-btn" : "tab-btn active-wash";
+    document.getElementById("tabDry").className = isDry ? "tab-btn active-dry" : "tab-btn";
+
+    // Hero styling
+    document.getElementById("heroGlow").className = isDry ? "hero-glow glow-dry" : "hero-glow glow-wash";
+    document.getElementById("aiLedBar").className = isDry ? "ai-led-bar dry-led" : "ai-led-bar";
+
+    const drum = document.getElementById("drumVisual");
+    if (isDry) {
+      drum.innerHTML = `
+        <div class="dry-vortex"></div>
+        <div class="dry-vortex-inner"></div>
+      `;
+    } else {
+      drum.innerHTML = `
+        <div class="water-wave"></div>
+        <div class="water-wave wave2"></div>
+        <div class="bubble" style="width:6px;height:6px;left:18px;bottom:10px;animation-delay:0.2s"></div>
+        <div class="bubble" style="width:4px;height:4px;left:34px;bottom:14px;animation-delay:0.9s"></div>
+        <div class="bubble" style="width:5px;height:5px;left:26px;bottom:8px;animation-delay:1.5s"></div>
+      `;
+    }
+
+    document.getElementById("tapHint").textContent = copy.tapHint;
+    document.getElementById("heroTitle").textContent = copy.title;
+    document.getElementById("heroSub").textContent = copy.sub;
+
+    // Progress
+    const checks = state[currentMode];
+    const doneCount = checks.filter(Boolean).length;
+    const total = checks.length;
+    const fillEl = document.getElementById("progressFill");
+    fillEl.style.width = `${(doneCount / total) * 100}%`;
+    fillEl.style.background = doneCount === total
+      ? "var(--accent-green)"
+      : (isDry ? "var(--accent-dry)" : "var(--accent-wash)");
+    document.getElementById("progressText").textContent = copy.progress(doneCount, total);
+
+    // Alert Banner
+    const alertClass = copy.alertType === "danger" ? "alert-danger" : "alert-dispense";
+    document.getElementById("alertContainer").innerHTML = `
+      <div class="alert-banner ${alertClass}">
+        <div class="alert-icon">${copy.alertIcon}</div>
+        <div>${copy.alertText}</div>
+      </div>
+    `;
+
+    // Steps
+    const stepsEl = document.getElementById("stepsContainer");
+    stepsEl.innerHTML = "";
+
+    copy.steps.forEach((step, idx) => {
+      const isDone = checks[idx];
+      const card = document.createElement("div");
+      card.className = `step-card${step.priority ? " priority-step" : ""}${isDone ? " done" : ""}`;
+      card.onclick = () => toggleStep(idx);
+
+      let extraHtml = "";
+      if (step.hasTouchPanel) {
+        const isTrained = state.trainerDone[currentMode];
+        extraHtml = `
+          <div class="touch-panel-box" onclick="event.stopPropagation()">
+            <div class="touch-item">
+              <div class="touch-icon-btn pulse-power">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                  <line x1="12" y1="2" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="touch-label">${step.powerLabel}</div>
+            </div>
+            <div class="touch-arrow">→</div>
+            <div class="touch-item">
+              <div class="touch-icon-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <line x1="12" y1="4" x2="12" y2="8"></line>
+                </svg>
+              </div>
+              <div class="touch-label">${step.dialLabel}</div>
+            </div>
+            <div class="touch-arrow">→</div>
+            <div class="touch-item">
+              <div class="touch-icon-btn pulse-start">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 4 13 12 5 20 5 4"></polygon>
+                  <line x1="17" y1="5" x2="17" y2="19"></line>
+                  <line x1="21" y1="5" x2="21" y2="19"></line>
+                </svg>
+              </div>
+              <div class="touch-label">${step.startLabel}</div>
+            </div>
+          </div>
+          <div class="hold-trainer" id="holdTrainer"
+               onpointerdown="startHold(event)"
+               onpointerup="cancelHold(event)"
+               onpointerleave="cancelHold(event)"
+               onpointercancel="cancelHold(event)"
+               oncontextmenu="return false;"
+               onclick="event.stopPropagation()">
+            <div class="hold-fill" id="holdFill" style="width:${isTrained ? '100%' : '0%'}"></div>
+            <span class="hold-text" id="holdText">${isTrained ? step.trainerDone : step.trainerIdle}</span>
+          </div>
+        `;
+      }
+
+      if (step.hasFilter) {
+        extraHtml = `
+          <div class="filter-visual" onclick="event.stopPropagation()">
+            <div class="filter-anim-icon">
+              <svg class="filter-mesh" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8h14l-1.5 11h-11L5 8z"></path>
+                <path d="M9 8V5a3 3 0 0 1 6 0v3"></path>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+                <line x1="8.5" y1="15.5" x2="15.5" y2="15.5"></line>
+              </svg>
+            </div>
+            <div class="filter-note">${step.filterNote}</div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="step-icon-wrap">${step.icon}</div>
+        <div class="step-body">
+          <div class="step-header-row">
+            <span class="step-num">${currentLang === 'ru' ? 'Шаг' : 'Step'} ${idx + 1}</span>
+            ${step.badge ? `<span class="badge-important">${step.badge}</span>` : ""}
+          </div>
+          <div class="step-title">${step.title}</div>
+          <div class="step-desc">${step.desc}</div>
+          ${extraHtml}
+        </div>
+        <div class="check-circle">✓</div>
+      `;
+      stepsEl.appendChild(card);
+    });
+
+    // Complete banner & footer
+    const banner = document.getElementById("completeBanner");
+    banner.textContent = copy.complete;
+    banner.className = doneCount === total ? "complete-banner visible" : "complete-banner";
+    document.getElementById("footerNote").textContent = copy.footer;
+  }
+
+  loadState();
+  render();
+</script>
+</body>
+</html>
