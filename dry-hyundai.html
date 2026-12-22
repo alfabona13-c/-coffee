@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyundai Guest Guide</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: rgba(30, 41, 59, 0.9);
+    --line: rgba(148, 163, 184, 0.24);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+  }
+  body.mode-dry { --accent: #fbbf24; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 58%, #020617 100%);
+    color: var(--text);
+    padding: 16px 14px 36px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+  .lang-box {
+    display: inline-flex;
+    background: #020617;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .machine {
+    width: 74px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    padding: 6px;
+    cursor: pointer;
+  }
+  .machine.spin { animation: shake 0.35s linear infinite; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-1.5px); }
+    75% { transform: translateX(1.5px); }
+  }
+  .strip {
+    height: 16px;
+    background: #0f172a;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+  }
+  .drum {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 5px solid #1e293b;
+    background: #0f172a;
+    position: relative;
+  }
+  .swirl {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 3px dashed var(--accent);
+    animation: spin 4.5s linear infinite;
+  }
+  .machine.spin .swirl { animation-duration: 0.6s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .sub { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  .bar { height: 7px; background: rgba(148, 163, 184, 0.22); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+  .meta { margin-top: 5px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: flex;
+    gap: 11px;
+    cursor: pointer;
+  }
+  .step.warn { border-color: rgba(245, 158, 11, 0.6); }
+  .step.done { border-color: rgba(34, 197, 94, 0.65); opacity: 0.8; }
+  .num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: rgba(148, 163, 184, 0.2);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step.done .num { background: var(--ok); color: #052e16; }
+  .st-title { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+  .st-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .alert {
+    margin-top: 12px;
+    background: rgba(127, 29, 29, 0.42);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .alert-t { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: #fecaca; }
+  .alert-b { margin: 0; font-size: 13px; line-height: 1.45; color: #fee2e2; }
+  .done-box {
+    display: none;
+    margin-top: 12px;
+    background: rgba(20, 83, 45, 0.55);
+    border: 1px solid rgba(74, 222, 128, 0.6);
+    border-radius: 14px;
+    padding: 11px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .done-box.show { display: block; }
+  .note { margin-top: 12px; text-align: center; font-size: 11.5px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div id="brand" class="brand">HYUNDAI</div>
+    <div class="lang-box" role="group" aria-label="Language">
+      <button type="button" id="btn-ru" class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+  
+  <div class="hero">
+    <div id="machine" class="machine" onclick="spinDrum()">
+      <div class="strip"><span>⏻</span><span id="panel-val">0:58</span></div>
+      <div class="drum"><div class="swirl"></div></div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <h1 id="title"></h1>
+      <p id="sub" class="sub"></p>
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      <div class="meta"><span id="prog-label"></span><span id="prog-count">0 / 4</span></div>
+    </div>
+  </div>
+  <div id="steps" class="steps"></div>
+  <div id="alert" class="alert" style="display:none;">
+    <p id="alert-t" class="alert-t"></p>
+    <p id="alert-b" class="alert-b"></p>
+  </div>
+  <div id="done-box" class="done-box"></div>
+  <div id="note" class="note"></div>
+</div>
+<script>
+const DATA = {"wash": {"brand": "HYUNDAI WFE9231", "title_ru": "Стиральная машина", "title_en": "Washing Machine", "sub_ru": "Нажимайте на шаги, чтобы отмечать выполнение", "sub_en": "Tap each step to check it off", "panel": "0:58", "steps": [{"warn": true, "title_ru": "Проверьте карманы и застегните молнии", "title_en": "Check pockets and close zippers", "desc_ru": "Достаньте монеты, ключи, булавки, скрепки и салфетки. Застегните молнии, пододеяльники и наволочки. Белое стирайте отдельно от цветного, а деликатные вещи и бюстгальтеры на косточках кладите в сетчатый мешок.", "desc_en": "Remove coins, keys, pins, clips, and tissues. Zip up clothes, duvet covers, and pillowcases. Wash whites separately from colors, and place delicates and underwire bras in a mesh bag."}, {"warn": false, "title_ru": "Добавьте средство в лоток", "title_en": "Add detergent to the drawer", "desc_ru": "Отсек II — основное средство для автомата, отсек ❀ — кондиционер, отсек I — только для предварительной стирки. Не насыпайте слишком много средства, чтобы не было лишней пены.", "desc_en": "Compartment II is for main detergent, ❀ is for fabric softener, and I is for pre-wash only. Do not overdose to avoid excess foam."}, {"warn": false, "title_ru": "Включите и выберите программу", "title_en": "Power on and choose a program", "desc_ru": "Нажмите кнопку питания (⏻) и выберите режим: «Быстрая» (30 °C, 15 мин, до 1,5 кг), «Смешанные ткани» (60 °C, 52 мин, до 5 кг), «Цветные ткани» (холодная вода, 48 мин, до 3 кг), «Хлопок» (90 °C, 58 мин, до 10,5 кг) или удерживайте SMART 3 сек. для автовзвешивания.", "desc_en": "Tap Power (⏻) and pick a cycle: Quick (30 °C, 15 min, up to 1.5 kg), Mixed (60 °C, 52 min, up to 5 kg), Colors (cold water, 48 min, up to 3 kg), Cotton (90 °C, 58 min, up to 10.5 kg), or hold SMART for 3 sec for auto-weighing."}, {"warn": false, "title_ru": "Запустите стирку и проверьте уплотнитель после", "title_en": "Start the wash and check the seal after", "desc_ru": "Плотно закройте дверцу и нажмите «Старт/Пауза» (⏯). После завершения и разблокировки дверцы достаньте бельё, проверьте резиновый уплотнитель на мелкие предметы и оставьте дверцу приоткрытой.", "desc_en": "Close the door firmly and press Start/Pause (⏯). Once finished and unlocked, unload laundry, check the rubber seal for small items, and leave the door slightly ajar."}], "alert": null}, "dry": {"brand": "HYUNDAI DFE9429", "title_ru": "Сушильная машина", "title_en": "Tumble Dryer", "sub_ru": "Нажимайте на шаги, чтобы отмечать выполнение", "sub_en": "Tap each step to check it off", "panel": "End", "steps": [{"warn": true, "title_ru": "Проверьте карманы и загрузите вещи по одной", "title_en": "Check pockets and load items one by one", "desc_ru": "Сушите только чистое и хорошо отжатое бельё. Уберите монеты, булавки и скрепки, застегните молнии и завяжите шнурки. Загружайте вещи по отдельности без скручивания.", "desc_en": "Dry only clean, well-spun laundry. Remove coins, pins, and clips, zip zippers, and tie drawstrings. Load items individually without tangling."}, {"warn": false, "title_ru": "Выберите программу и нажмите Старт", "title_en": "Choose a program and press Start", "desc_ru": "Нажмите питание (⏻) и выберите режим: «Смешанные ткани» (до 5 кг), «Хлопок» (до 10 кг), «Рубашки» (до 2 кг), «Быстрая 30'» (до 0,5 кг) или удерживайте SMART 3 сек. (до 5 кг). Нажмите «Старт/Пауза» (⏯).", "desc_en": "Tap Power (⏻) and select a cycle: Mixed (up to 5 kg), Cotton (up to 10 kg), Shirts (up to 2 kg), Quick 30' (up to 0.5 kg), or hold SMART for 3 sec (up to 5 kg). Press Start/Pause (⏯)."}, {"warn": false, "title_ru": "Очистите ворсовый фильтр после выгрузки", "title_en": "Clean the lint filter after unloading", "desc_ru": "После сигнала и надписи End откройте дверцу (осторожно, возможен горячий пар) и достаньте высушенное бельё. Затем выньте ворсовый фильтр в проёме дверцы, снимите ворс и вставьте фильтр обратно.", "desc_en": "After the beep and End message, open the door (watch out for hot steam) and take out the dried laundry. Then pull out the door lint filter, remove the lint, and put it back."}, {"warn": false, "title_ru": "Слейте воду из контейнера конденсата", "title_en": "Empty the condensate water tank", "desc_ru": "Вытяните верхний контейнер двумя руками и вылейте воду в раковину (при полном баке появляется код E1). Не добавляйте в контейнер отдушки и химию.", "desc_en": "Pull the upper tank out with both hands and pour the water into the sink (code E1 appears when full). Do not add fragrance or chemicals to the tank."}], "alert": {"title_ru": "Что нельзя сушить", "title_en": "Do not tumble dry", "body_ru": "Нестираные мокрые вещи, изделия со значком перечёркнутого квадрата с кругом на бирке, а также деликатные вещи и бюстгальтеры на косточках без застёгнутого сетчатого мешка.", "body_en": "Unwashed wet items, garments with the crossed-out tumble-dry symbol on the care label, and delicates or underwire bras outside a closed mesh bag."}}};
+const KEY = "hyundai_v4_dry";
+const TTL = 5 * 60 * 1000;
+let state = { lang: "ru", tab: "dry", done: { wash: [], dry: [] }, started: 0 };
+try {
+  const raw = sessionStorage.getItem(KEY);
+  if (raw) {
+    const p = JSON.parse(raw);
+    if (!p.started || Date.now() - p.started < TTL) {
+      state = {
+        lang: p.lang === "en" ? "en" : "ru",
+        tab: p.tab === "dry" ? "dry" : "dry",
+        done: p.done || { wash: [], dry: [] },
+        started: p.started || 0
+      };
+    }
+  }
+} catch (e) {}
+
+function save() {
+  try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function setLang(l) {
+  state.lang = l === "en" ? "en" : "ru";
+  save();
+  render();
+}
+function setTab(t) {
+  state.tab = t === "dry" ? "dry" : "wash";
+  save();
+  render();
+}
+function spinDrum() {
+  const el = document.getElementById("machine");
+  el.classList.add("spin");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("spin"), 1600);
+}
+function toggleStep(i) {
+  const list = state.done[state.tab] || [];
+  const idx = list.indexOf(i);
+  if (idx >= 0) list.splice(idx, 1);
+  else {
+    list.push(i);
+    if (!state.started) state.started = Date.now();
+  }
+  state.done[state.tab] = list;
+  save();
+  spinDrum();
+  render();
+}
+function render() {
+  const l = state.lang;
+  const g = DATA[state.tab];
+  document.documentElement.lang = l;
+  document.body.classList.toggle("mode-dry", state.tab === "dry");
+  document.getElementById("btn-ru").classList.toggle("active", l === "ru");
+  document.getElementById("btn-en").classList.toggle("active", l === "en");
+  const tw = document.getElementById("tab-wash");
+  const td = document.getElementById("tab-dry");
+  if (tw && td) {
+    tw.textContent = l === "ru" ? "Стиральная" : "Washer";
+    td.textContent = l === "ru" ? "Сушильная" : "Dryer";
+    tw.classList.toggle("active", state.tab === "wash");
+    td.classList.toggle("active", state.tab === "dry");
+  }
+  document.getElementById("brand").textContent = g.brand;
+  document.getElementById("panel-val").textContent = g.panel;
+  document.getElementById("title").textContent = l === "ru" ? g.title_ru : g.title_en;
+  document.getElementById("sub").textContent = l === "ru" ? g.sub_ru : g.sub_en;
+  const done = state.done[state.tab] || [];
+  const total = g.steps.length;
+  document.getElementById("bar-fill").style.width = Math.round((done.length / total) * 100) + "%";
+  document.getElementById("prog-label").textContent = l === "ru" ? "Прогресс" : "Progress";
+  document.getElementById("prog-count").textContent = done.length + " / " + total;
+  const box = document.getElementById("steps");
+  box.innerHTML = "";
+  g.steps.forEach((st, i) => {
+    const isDone = done.includes(i);
+    const row = document.createElement("div");
+    row.className = "step" + (st.warn ? " warn" : "") + (isDone ? " done" : "");
+    row.onclick = () => toggleStep(i);
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = isDone ? "✓" : String(i + 1);
+    const body = document.createElement("div");
+    const t = document.createElement("p");
+    t.className = "st-title";
+    t.textContent = l === "ru" ? st.title_ru : st.title_en;
+    const d = document.createElement("p");
+    d.className = "st-desc";
+    d.textContent = l === "ru" ? st.desc_ru : st.desc_en;
+    body.appendChild(t);
+    body.appendChild(d);
+    row.appendChild(num);
+    row.appendChild(body);
+    box.appendChild(row);
+  });
+  const al = document.getElementById("alert");
+  if (g.alert) {
+    al.style.display = "block";
+    document.getElementById("alert-t").textContent = l === "ru" ? g.alert.title_ru : g.alert.title_en;
+    document.getElementById("alert-b").textContent = l === "ru" ? g.alert.body_ru : g.alert.body_en;
+  } else {
+    al.style.display = "none";
+  }
+  const db = document.getElementById("done-box");
+  db.textContent = l === "ru" ? "Готово! Приятного отдыха!" : "All done! Enjoy your stay!";
+  db.classList.toggle("show", done.length === total);
+  document.getElementById("note").textContent = l === "ru"
+    ? "Отметки сбрасываются автоматически через 5 минут или при закрытии вкладки."
+    : "Checkmarks reset automatically after 5 minutes or when closing the tab.";
+}
+setInterval(() => {
+  if (state.started && Date.now() - state.started >= TTL) {
+    state.done = { wash: [], dry: [] };
+    state.started = 0;
+    save();
+    render();
+  }
+}, 15000);
+render();
+</script>
+</body>
+</html>
