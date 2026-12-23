@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VipArenda.by — Посудомоечная машина</title>
+  <style>
+    :root {
+      --bg-1: #FFFBF5;
+      --bg-2: #F5ECE0;
+      --card: #FFFFFF;
+      --border: #E5D7C8;
+      --wine: #7A2338;
+      --wine-dark: #561626;
+      --wine-soft: #F7ECEF;
+      --gold: #C88A3B;
+      --gold-light: #F7D488;
+      --text: #1C1512;
+      --muted: #5A4A42;
+      --ok: #1E6B52;
+      --ok-soft: #EAF5F0;
+      --warn-bg: #FFF3F2;
+      --warn-border: #E4B4B0;
+      --warn-text: #7A1F1B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 17px;
+      line-height: 1.48;
+      padding: 16px 14px 36px;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+      color: var(--wine);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(86, 22, 38, 0.06);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 2px 8px rgba(86, 22, 38, 0.06);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--wine);
+      color: #FFFFFF;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--wine-dark) 0%, var(--wine) 62%, #923149 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 20px 18px 22px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(86, 22, 38, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.11) 50%, transparent 65%);
+      transform: translateX(-100%);
+      animation: sheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheen {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .hero-scene {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(24, 6, 12, 0.32));
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 5px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255, 248, 242, 0.9);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .spray-arm {
+      transform-origin: 160px 154px;
+      animation: armPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes armPulse {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.72); }
+    }
+
+    .jet {
+      stroke-dasharray: 7 7;
+      animation: jetFlow 0.9s linear infinite;
+    }
+    .jet.d2 { animation-delay: -0.3s; }
+    .jet.d3 { animation-delay: -0.6s; }
+    @keyframes jetFlow {
+      from { stroke-dashoffset: 14; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .dish-rock {
+      transform-origin: 120px 108px;
+      animation: dishRock 3.2s ease-in-out infinite;
+    }
+    @keyframes dishRock {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    .glass-rock {
+      transform-origin: 204px 102px;
+      animation: glassRock 3.6s ease-in-out infinite;
+    }
+    @keyframes glassRock {
+      0%, 100% { transform: rotate(1.5deg); }
+      50% { transform: rotate(-1.5deg); }
+    }
+
+    .bubble {
+      animation: bubbleRise 2.8s ease-in infinite;
+    }
+    .bubble.b2 { animation-delay: -0.9s; }
+    .bubble.b3 { animation-delay: -1.7s; }
+    .bubble.b4 { animation-delay: -2.2s; }
+    @keyframes bubbleRise {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.92; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+    }
+
+    .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .sparkle.s2 { animation-delay: -0.8s; }
+    .sparkle.s3 { animation-delay: -1.5s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+    }
+
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 25, 18, 0.05);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--wine-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 14px;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(45, 25, 18, 0.05);
+      user-select: none;
+    }
+
+    .step:active { transform: scale(0.99); }
+
+    .step.done {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .icon-box {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--wine-soft);
+      border: 1px solid #EAD5DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step.done .icon-box {
+      background: #D8EFE6;
+      border-color: #B4DFCE;
+    }
+
+    .lid-open {
+      transform-origin: 24px 21px;
+      animation: lidFlip 2.4s ease-in-out infinite;
+    }
+    @keyframes lidFlip {
+      0%, 100% { transform: rotate(0deg); }
+      30%, 70% { transform: rotate(-34deg); }
+    }
+
+    .crumb {
+      animation: crumbDrop 2.4s ease-in infinite;
+    }
+    .crumb.c2 { animation-delay: -0.45s; }
+    @keyframes crumbDrop {
+      0%, 18% { transform: translateY(0px); opacity: 0; }
+      32% { opacity: 1; }
+      72% { transform: translateY(15px); opacity: 1; }
+      85%, 100% { transform: translateY(18px); opacity: 0; }
+    }
+
+    .pod-drop {
+      animation: podBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes podBounce {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+
+    .power-ring {
+      animation: ringPulse 2s ease-in-out infinite;
+      transform-origin: 24px 24px;
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.65; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .step-text {
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    .check {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #CBB9AE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: #FFFFFF;
+      color: transparent;
+      font-weight: 900;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .step.done .check {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .warn {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      color: var(--warn-text);
+      box-shadow: 0 4px 14px rgba(122, 31, 27, 0.06);
+    }
+
+    .warn-title {
+      font-weight: 800;
+      font-size: 16.5px;
+      margin-bottom: 6px;
+    }
+
+    .warn ul {
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .warn li + li { margin-top: 4px; }
+
+    .foot {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">VipArenda.by</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <svg class="hero-scene" viewBox="0 0 320 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFDF9" />
+            <stop offset="100%" stop-color="#EDE1D3" />
+          </linearGradient>
+          <linearGradient id="tubGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#223847" />
+            <stop offset="58%" stop-color="#2B5B72" />
+            <stop offset="100%" stop-color="#3E8299" />
+          </linearGradient>
+          <linearGradient id="waterPool" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8FE3F5" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#4AB8D4" stop-opacity="0.92" />
+          </linearGradient>
+          <clipPath id="windowClip">
+            <rect x="64" y="54" width="192" height="114" rx="18" />
+          </clipPath>
+        </defs>
+
+        <rect x="46" y="12" width="228" height="170" rx="26" fill="url(#bodyGrad)" stroke="#D9C5B2" stroke-width="2.5" />
+        <rect x="64" y="25" width="112" height="14" rx="7" fill="#E8DACB" />
+        <circle cx="76" cy="32" r="4" fill="#7A2338" />
+        <rect x="87" y="29" width="32" height="6" rx="3" fill="#C88A3B" />
+        <rect x="125" y="29" width="22" height="6" rx="3" fill="#BFA895" />
+        <circle cx="234" cy="32" r="5" fill="#46B89A" />
+        <circle cx="249" cy="32" r="5" fill="#F2C15A" />
+
+        <rect x="64" y="54" width="192" height="114" rx="18" fill="url(#tubGrad)" />
+
+        <g clip-path="url(#windowClip)">
+          <line x1="72" y1="126" x2="248" y2="126" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round" />
+
+          <g class="dish-rock">
+            <circle cx="110" cy="100" r="26" fill="#FFFFFF" stroke="#DCE6EC" stroke-width="3" />
+            <circle cx="110" cy="100" r="17" fill="none" stroke="#E8EFF3" stroke-width="2" />
+            <circle cx="132" cy="104" r="24" fill="#FFF7EB" stroke="#E4D2B8" stroke-width="3" />
+            <circle cx="132" cy="104" r="15" fill="none" stroke="#EBDCC6" stroke-width="2" />
+          </g>
+
+          <g class="glass-rock">
+            <path d="M188 72 H220 L215 103 C214 111 194 111 193 103 Z" fill="rgba(225,248,255,0.45)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="204" y1="109" x2="204" y2="125" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="193" y1="125" x2="215" y2="125" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <path class="jet" d="M118 150 L98 84" stroke="#9EF0FF" stroke-width="3" stroke-linecap="round" opacity="0.88" />
+          <path class="jet d2" d="M148 150 L142 74" stroke="#C8F7FF" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+          <path class="jet d3" d="M174 150 L186 76" stroke="#9EF0FF" stroke-width="3" stroke-linecap="round" opacity="0.88" />
+          <path class="jet d2" d="M202 150 L224 88" stroke="#C8F7FF" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
+
+          <g class="spray-arm">
+            <rect x="96" y="150" width="128" height="7" rx="3.5" fill="#F2E5D5" stroke="#C88A3B" stroke-width="1.5" />
+            <circle cx="160" cy="153.5" r="5" fill="#C88A3B" />
+          </g>
+
+          <path d="M60 158 Q110 150 160 158 T260 158 V174 H60 Z" fill="url(#waterPool)" />
+
+          <circle class="bubble" cx="98" cy="134" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle class="bubble b2" cx="152" cy="128" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle class="bubble b3" cx="178" cy="136" r="4" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle class="bubble b4" cx="222" cy="130" r="5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+
+          <path class="sparkle" d="M92 66 L94.5 72 L100.5 74.5 L94.5 77 L92 83 L89.5 77 L83.5 74.5 L89.5 72 Z" fill="#FFE28A" />
+          <path class="sparkle s2" d="M234 65 L236 69.5 L240.5 71.5 L236 73.5 L234 78 L232 73.5 L227.5 71.5 L232 69.5 Z" fill="#FFFFFF" />
+          <path class="sparkle s3" d="M162 61 L164 65.5 L168.5 67.5 L164 69.5 L162 74 L160 69.5 L155.5 67.5 L160 65.5 Z" fill="#FFE28A" />
+
+          <path d="M72 60 L118 60 L82 162 L66 162 Z" fill="rgba(255,255,255,0.09)" />
+        </g>
+
+        <rect x="64" y="54" width="192" height="114" rx="18" fill="none" stroke="#CBB6A1" stroke-width="2.5" />
+      </svg>
+
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-head">
+        <span id="progLabel"></span>
+        <span id="progCount">0 / 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progFill"></div>
+      </div>
+    </section>
+
+    <main class="steps" id="stepsList"></main>
+
+    <section class="warn">
+      <div class="warn-title" id="warnTitle"></div>
+      <ul id="warnList"></ul>
+    </section>
+
+    <div class="foot" id="footNote"></div>
+  </div>
+
+  <script>
+    const STORE_KEY = "viparenda_dishwasher_shchemeleva_v3";
+    const TTL_MS = 5 * 60 * 1000;
+
+    const ICONS = [
+      `<svg width="42" height="42" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(24 14 11)">
+          <rect x="4" y="9" width="16" height="3.2" rx="1.6" fill="#FFFFFF" stroke="#7A2338" stroke-width="1.6"/>
+        </g>
+        <circle class="crumb" cx="16" cy="14" r="1.7" fill="#C88A3B"/>
+        <circle class="crumb c2" cx="20.5" cy="13" r="1.5" fill="#7A2338"/>
+        <path d="M12.5 21 H23.5 L22.2 31.5 H13.8 Z" fill="#F4E8DC" stroke="#7A2338" stroke-width="1.7" stroke-linejoin="round"/>
+        <g class="lid-open">
+          <rect x="11.5" y="19" width="13" height="2.4" rx="1.2" fill="#7A2338"/>
+        </g>
+      </svg>`,
+      `<svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="32" width="32" height="4" rx="2" fill="#7A2338"/>
+        <circle cx="17" cy="22" r="8" fill="#FFFFFF" stroke="#7A2338" stroke-width="2.2"/>
+        <circle cx="27" cy="22" r="8" fill="#FFF7EB" stroke="#C88A3B" stroke-width="2.2"/>
+        <path d="M36 14 V29" stroke="#7A2338" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      `<svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="25" width="28" height="13" rx="4" fill="#FFFFFF" stroke="#7A2338" stroke-width="2.2"/>
+        <g class="pod-drop">
+          <rect x="16" y="13" width="16" height="11" rx="4" fill="#F7D488" stroke="#C88A3B" stroke-width="2"/>
+          <circle cx="24" cy="18.5" r="2.8" fill="#7A2338"/>
+        </g>
+      </svg>`,
+      `<svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="power-ring" cx="24" cy="24" r="14" stroke="#C88A3B" stroke-width="2" fill="#FFFFFF"/>
+        <path d="M24 14 V23" stroke="#7A2338" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M18.5 17.8 A8.5 8.5 0 1 0 29.5 17.8" stroke="#7A2338" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`
+    ];
+
+    const TEXT = {
+      ru: {
+        title: "Посудомоечная машина",
+        sub: "4 простых шага для чистой посуды без пены и засоров",
+        prog: "Готовность к запуску",
+        steps: [
+          {
+            title: "1. Уберите крупные остатки пищи",
+            text: "Смахните в мусорное ведро крупные куски пищи, кости, салфетки и зубочистки. Заранее мыть тарелки под краном не нужно — машинка сама справится с жиром и соусами."
+          },
+          {
+            title: "2. Расставьте посуду свободно",
+            text: "Ставьте тарелки и кружки дном вверх, чтобы вода стекала. Проверьте, что высокие кастрюли и ручки не мешают вращению разбрызгивателей."
+          },
+          {
+            title: "3. Положите 1 таблетку или капсулу",
+            text: "Откройте отсек на внутренней стороне дверцы, положите одну таблетку (сухими руками) и защёлкните крышку."
+          },
+          {
+            title: "4. Выберите режим и закройте дверцу",
+            text: "Нажмите кнопку питания, выберите «Эко» или «Быстрый / 1 час», нажмите «Старт» и сразу закройте дверцу до щелчка."
+          }
+        ],
+        warnTitle: "Важно — что нельзя использовать",
+        warn: [
+          "Не наливайте обычное средство для ручного мытья посуды — появится обильная пена.",
+          "Не кладите деревянные доски и лопатки, чугун, алюминий, ножи с деревянной ручкой и стекло с позолотой."
+        ],
+        foot: "Отметки сбрасываются автоматически через 5 минут или при закрытии вкладки."
+      },
+      en: {
+        title: "Dishwasher Guide",
+        sub: "4 simple steps for sparkling dishes with no foam or clogs",
+        prog: "Ready to start",
+        steps: [
+          {
+            title: "1. Scrape off large food scraps",
+            text: "Brush large food pieces, bones, napkins, and toothpicks into the bin. No need to pre-wash plates under the tap — the dishwasher handles grease and sauces."
+          },
+          {
+            title: "2. Load dishes with space",
+            text: "Place bowls and mugs upside down so water drains easily. Make sure tall pots and handles do not block the spray arms."
+          },
+          {
+            title: "3. Add 1 tablet or pod",
+            text: "Open the dispenser on the inside of the door, place one tablet with dry hands, and click the lid shut."
+          },
+          {
+            title: "4. Pick a cycle and close the door",
+            text: "Press Power, select Eco or Quick / 1 hour, press Start, and close the door right away until it latches."
+          }
+        ],
+        warnTitle: "Important — do not use",
+        warn: [
+          "Never add regular hand dish soap — it creates heavy foam and leaks.",
+          "Avoid wooden boards and utensils, cast iron, aluminum, wood-handled knives, and gold-rimmed glassware."
+        ],
+        foot: "Checkmarks reset automatically after 5 minutes or when you close this tab."
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STORE_KEY);
+        if (!raw) return { lang: "ru", done: [false, false, false, false], ts: Date.now() };
+        const parsed = JSON.parse(raw);
+        if (!parsed.ts || Date.now() - parsed.ts > TTL_MS) {
+          sessionStorage.removeItem(STORE_KEY);
+          return { lang: "ru", done: [false, false, false, false], ts: Date.now() };
+        }
+        return parsed;
+      } catch {
+        return { lang: "ru", done: [false, false, false, false], ts: Date.now() };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      state.ts = Date.now();
+      try {
+        sessionStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function render() {
+      const t = TEXT[state.lang] || TEXT.ru;
+      document.documentElement.lang = state.lang;
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroSub").textContent = t.sub;
+      document.getElementById("progLabel").textContent = t.prog;
+      document.getElementById("warnTitle").textContent = t.warnTitle;
+      document.getElementById("footNote").textContent = t.foot;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+
+      const list = document.getElementById("stepsList");
+      list.innerHTML = "";
+      t.steps.forEach((step, idx) => {
+        const el = document.createElement("div");
+        el.className = "step" + (state.done[idx] ? " done" : "");
+        el.innerHTML = `
+          <div class="icon-box">${ICONS[idx]}</div>
+          <div class="step-body">
+            <div class="step-title">${step.title}</div>
+            <div class="step-text">${step.text}</div>
+          </div>
+          <div class="check" aria-hidden="true">✓</div>
+        `;
+        el.addEventListener("click", () => {
+          state.done[idx] = !state.done[idx];
+          saveState();
+          render();
+        });
+        list.appendChild(el);
+      });
+
+      const warnList = document.getElementById("warnList");
+      warnList.innerHTML = t.warn.map((item) => `<li>${item}</li>`).join("");
+
+      const completed = state.done.filter(Boolean).length;
+      document.getElementById("progCount").textContent = `${completed} / 4`;
+      document.getElementById("progFill").style.width = `${(completed / 4) * 100}%`;
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      state.lang = btn.dataset.lang;
+      saveState();
+      render();
+    });
+
+    setInterval(() => {
+      if (Date.now() - state.ts > TTL_MS && state.done.some(Boolean)) {
+        state.done = [false, false, false, false];
+        saveState();
+        render();
+      }
+    }, 15000);
+
+    render();
+  </script>
+</body>
+</html>
