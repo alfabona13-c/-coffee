@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VipArenda.by — пр. Дзержинского, 15, кв. 189</title>
+  <style>
+    :root {
+      --bg-a: #fffbf5;
+      --bg-b: #f4ebe0;
+      --bg-c: #efe4d4;
+      --card: #ffffff;
+      --soft: #f7f1e8;
+      --border: #e3d5c3;
+      --text: #1c1512;
+      --muted: #5c4d43;
+      --accent: #7a2338;
+      --accent-dark: #5c1829;
+      --accent-tint: #f3e4e8;
+      --gold: #c99244;
+      --ok: #1f6f4a;
+      --ok-bg: #e4f5ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b), var(--bg-c), var(--bg-a));
+      background-size: 260% 260%;
+      animation: bgShift 16s ease-in-out infinite;
+      padding: 18px 14px 36px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(44px);
+      opacity: 0.42;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 220px;
+      height: 220px;
+      background: #ebd0b3;
+      top: -50px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 200px;
+      height: 200px;
+      background: #e6c6d0;
+      bottom: 40px;
+      right: -60px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(18px, -16px); }
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 4px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 2px 8px rgba(45, 28, 18, 0.06);
+    }
+
+    .lang-btn {
+      min-width: 44px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(54, 34, 22, 0.07);
+      animation: fadeUp 0.55s ease both;
+    }
+    .card:nth-of-type(2) { animation-delay: 0.06s; }
+    .card:nth-of-type(3) { animation-delay: 0.12s; }
+    .card:nth-of-type(4) { animation-delay: 0.18s; }
+    .card:nth-of-type(5) { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-18deg);
+      animation: sheen 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 72% { left: -120%; }
+      100% { left: 150%; }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 4px 0 16px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .interactive {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.52s ease-out forwards;
+      background: rgba(122, 35, 56, 0.2);
+      pointer-events: none;
+    }
+    .btn-primary .ripple {
+      background: rgba(255, 255, 255, 0.34);
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #963049);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(122, 35, 56, 0.24);
+    }
+    .btn-primary:hover,
+    .btn-primary.is-pressed {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      box-shadow: 0 0 0 4px rgba(122, 35, 56, 0.2), 0 8px 20px rgba(92, 24, 41, 0.34);
+    }
+    .btn-primary.is-pressed {
+      transform: scale(0.975);
+    }
+
+    .btn-soft {
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(54, 34, 22, 0.05);
+    }
+    .btn-soft:hover,
+    .btn-soft.is-pressed,
+    .tile:hover,
+    .tile.is-pressed,
+    .lang-btn:hover,
+    .lang-btn.is-pressed {
+      background: var(--accent-tint);
+      border-color: #d6b6bf;
+      color: var(--accent-dark);
+      box-shadow: inset 0 2px 5px rgba(122, 35, 56, 0.14), 0 4px 12px rgba(122, 35, 56, 0.14);
+    }
+    .btn-soft.is-pressed,
+    .tile.is-pressed,
+    .lang-btn.is-pressed {
+      transform: scale(0.97);
+    }
+
+    .copied {
+      background: var(--ok-bg) !important;
+      border-color: #9ad1b5 !important;
+      color: var(--ok) !important;
+      box-shadow: 0 3px 10px rgba(31, 111, 74, 0.16) !important;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .wifi-dot {
+      fill: var(--gold);
+      transform-origin: 12px 19px;
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+    .wifi-arc {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      opacity: 0.25;
+      animation: arcWave 2.2s ease-in-out infinite;
+    }
+    .wifi-arc-2 { animation-delay: 0.25s; }
+    .wifi-arc-3 { animation-delay: 0.5s; }
+
+    @keyframes dotPulse {
+      0%, 100% { fill: var(--gold); transform: scale(1); }
+      50% { fill: var(--accent); transform: scale(1.2); }
+    }
+    @keyframes arcWave {
+      0%, 100% { opacity: 0.25; stroke: var(--gold); }
+      45% { opacity: 1; stroke: var(--accent); }
+    }
+
+    .spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkle 2.6s ease-in-out infinite;
+    }
+    .spark-2 { animation-delay: 0.7s; }
+    .spark-3 { animation-delay: 1.4s; }
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0.86) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+    }
+
+    .wifi-box {
+      background: #fcf9f4;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wifi-box + .wifi-box {
+      margin-top: 10px;
+    }
+    .wifi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wifi-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .wifi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .wifi-pass {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .tiles.three {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tiles.three .tile:last-child {
+      grid-column: 1 / -1;
+    }
+    .tiles.one {
+      grid-template-columns: 1fr;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+      min-height: 92px;
+      padding: 13px 10px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(54, 34, 22, 0.05);
+    }
+    .tile-ico {
+      font-size: 24px;
+      line-height: 1;
+      animation: iconBob 3.6s ease-in-out infinite;
+    }
+    @keyframes iconBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .phone-label {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .msg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rules-btn {
+      width: 100%;
+      justify-content: space-between;
+      min-height: 50px;
+      padding: 12px 15px;
+      font-size: 16px;
+    }
+    .arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+    .rules-btn[aria-expanded="true"] .arrow {
+      transform: rotate(180deg);
+    }
+    .rules-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #fcf9f4;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text);
+    }
+    .rules-panel.open {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+    .rules-panel p {
+      margin: 0 0 8px;
+    }
+    .rules-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div class="brand">VipArenda.by</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn interactive active" type="button" data-lang="ru">RU</button>
+        <button class="lang-btn interactive" type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <section class="card hero">
+      <div class="eyebrow" data-i18n="eyebrow">УЮТНЫЕ АПАРТАМЕНТЫ • МИНСК</div>
+      <h1 data-i18n="addr_main">пр. Дзержинского, 15</h1>
+      <div class="subtitle" data-i18n="addr_sub">Квартира 189</div>
+      <button class="btn-primary interactive" type="button" id="copyAddress">
+        <span data-i18n="copy_addr">Скопировать адрес для такси</span>
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-head">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="wifi-arc wifi-arc-3" d="M2.5 9.2a14.5 14.5 0 0 1 19 0"/>
+          <path class="wifi-arc wifi-arc-2" d="M5.8 12.6a9.8 9.8 0 0 1 12.4 0"/>
+          <path class="wifi-arc wifi-arc-1" d="M9.1 15.9a5.2 5.2 0 0 1 5.8 0"/>
+          <circle class="wifi-dot" cx="12" cy="19" r="1.9"/>
+        </svg>
+        <span>Wi-Fi</span>
+      </h2>
+      <div class="wifi-box">
+        <div class="wifi-row">
+          <div>
+            <div class="wifi-name">network15wifi</div>
+            
+          </div>
+          <button class="btn-soft interactive" type="button" data-copy="network15wifi"><span data-i18n="net_btn">Сеть</span></button>
+        </div>
+        <div class="wifi-row">
+          <div class="wifi-pass">n3752952</div>
+          <button class="btn-soft interactive" type="button" data-copy="n3752952"><span data-i18n="pass_btn">Копировать пароль</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-head">
+        <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+          <path class="spark" fill="#c99244" d="M10 2l2.1 6.2L18 10.3l-5.9 2.1L10 18.6l-2.1-6.2L2 10.3l5.9-2.1z"/>
+          <path class="spark spark-2" fill="#7a2338" d="M21 2l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/>
+          <path class="spark spark-3" fill="#d8a85e" d="M20 14l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z"/>
+        </svg>
+        <span data-i18n="guides_title">Интерактивные гиды</span>
+      </h2>
+      <div class="tiles one">
+        <a class="tile interactive" href="https://alfabona13-c.github.io/-coffee/">
+          <span class="tile-ico">☕</span>
+          <span data-i18n="coffee_guide">Кофейный гид</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="phone-label">+375 29 111 01 91 (A1)</div>
+      <a class="btn-primary interactive" href="tel:+375291110191" data-i18n="call_btn">Позвонить</a>
+      <div class="msg-grid">
+        <a class="btn-soft interactive" href="https://wa.me/375291110191" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-soft interactive" href="https://t.me/+375291110191" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn-soft interactive" href="viber://chat?number=%2B375291110191">Viber</a>
+        <button class="btn-soft interactive" type="button" id="copyMax" data-i18n="max_btn">Номер для Max</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="btn-soft interactive rules-btn" type="button" id="rulesToggle" aria-expanded="false">
+        <span data-i18n="rules_title">Правила проживания</span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="rules-panel" id="rulesPanel">
+        <p data-i18n="rule_smoke">Курение в квартире и на балконе строго запрещено.</p>
+        <p data-i18n="rule_quiet">Тишина и уважение к соседям с 22:00 до 09:00.</p>
+      </div>
+    </section>
+
+    <footer>VipArenda.by • Minsk</footer>
+  </main>
+
+  <script>
+    const TEXTS = {
+      ru: {
+        eyebrow: "УЮТНЫЕ АПАРТАМЕНТЫ • МИНСК",
+        addr_main: "пр. Дзержинского, 15",
+        addr_sub: "Квартира 189",
+        addr_copy: "Проспект Дзержинского, дом 15, квартира 189, Минск",
+        copy_addr: "Скопировать адрес для такси",
+        net_btn: "Сеть",
+        pass_btn: "Копировать пароль",
+        guides_title: "Интерактивные гиды",
+        coffee_guide: "Кофейный гид",
+        laundry_guide: "Стирка и сушка",
+        dish_guide: "Посудомоечная машина",
+        call_btn: "Позвонить",
+        max_btn: "Номер для Max",
+        rules_title: "Правила проживания",
+        rule_smoke: "Курение в квартире и на балконе строго запрещено.",
+        rule_quiet: "Тишина и уважение к соседям с 22:00 до 09:00.",
+        done: "Готово ✓",
+        wifi_fast: "Максимальная скорость",
+        wifi_stable: "Стабильнее через стены"
+      },
+      en: {
+        eyebrow: "COZY APARTMENTS • MINSK",
+        addr_main: "Dzerzhinskogo Ave., 15",
+        addr_sub: "Apartment 189",
+        addr_copy: "Dzerzhinskogo Avenue 15, apt. 189, Minsk",
+        copy_addr: "Copy address for taxi",
+        net_btn: "Network",
+        pass_btn: "Copy password",
+        guides_title: "Interactive guides",
+        coffee_guide: "Coffee guide",
+        laundry_guide: "Washer & dryer",
+        dish_guide: "Dishwasher",
+        call_btn: "Call",
+        max_btn: "Number for Max",
+        rules_title: "House rules",
+        rule_smoke: "Smoking in the apartment and on the balcony is strictly prohibited.",
+        rule_quiet: "Quiet hours from 22:00 to 09:00.",
+        done: "Copied ✓",
+        wifi_fast: "Maximum speed",
+        wifi_stable: "Better signal through walls"
+      }
+    };
+
+    let lang = "ru";
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === next);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (TEXTS[next][key]) {
+          el.textContent = TEXTS[next][key];
+        }
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    function addRippleAndPress(el, ev) {
+      el.classList.add("is-pressed");
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const circle = document.createElement("span");
+      circle.className = "ripple";
+      circle.style.width = circle.style.height = size + "px";
+      const x = (ev.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+      const y = (ev.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+      circle.style.left = x + "px";
+      circle.style.top = y + "px";
+      el.appendChild(circle);
+      setTimeout(() => circle.remove(), 540);
+      setTimeout(() => el.classList.remove("is-pressed"), 210);
+    }
+
+    document.querySelectorAll(".interactive").forEach((el) => {
+      el.addEventListener("pointerdown", (ev) => addRippleAndPress(el, ev));
+    });
+
+    async function copyValue(value, btn) {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const span = btn.querySelector("[data-i18n]") || btn;
+      const key = span.dataset.i18n;
+      const prev = span.textContent;
+      btn.classList.add("copied");
+      span.textContent = TEXTS[lang].done;
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        span.textContent = key ? TEXTS[lang][key] : prev;
+      }, 1250);
+    }
+
+    document.getElementById("copyAddress").addEventListener("click", function () {
+      copyValue(TEXTS[lang].addr_copy, this);
+    });
+
+    document.getElementById("copyMax").addEventListener("click", function () {
+      copyValue("+375291110191", this);
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => copyValue(btn.dataset.copy, btn));
+    });
+
+    const rulesToggle = document.getElementById("rulesToggle");
+    const rulesPanel = document.getElementById("rulesPanel");
+    rulesToggle.addEventListener("click", () => {
+      const expanded = rulesToggle.getAttribute("aria-expanded") === "true";
+      rulesToggle.setAttribute("aria-expanded", String(!expanded));
+      rulesPanel.classList.toggle("open", !expanded);
+    });
+  </script>
+</body>
+</html>
