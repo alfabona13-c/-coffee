@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VipArenda.by — Стиральная машина Beko WSPE7612W</title>
+<style>
+  :root {
+    --bg-1: #FFFBF5;
+    --bg-2: #F7EFE4;
+    --bg-3: #EFE4D4;
+    --card: #FFFFFF;
+    --soft: #FBF5EC;
+    --border: #E5D7C6;
+    --accent: #7A2338;
+    --accent-dark: #5B1934;
+    --gold: #C79246;
+    --text: #1C1512;
+    --muted: #5C4E46;
+    --ok: #1E6B4B;
+    --ok-bg: #EAF6F0;
+    --warn-bg: #FDF2F4;
+    --warn-border: #D9A7B2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+    min-height: 100vh;
+    padding: 16px 14px 36px;
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(91, 25, 52, 0.18);
+  }
+
+  .drum-scene {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 12px;
+  }
+
+  @keyframes spinDrum {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes waveBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .drum-spin {
+    transform-origin: 56px 56px;
+    animation: spinDrum 7s linear infinite;
+  }
+
+  .wave-bob {
+    animation: waveBob 2.6s ease-in-out infinite;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .hero .model {
+    font-size: 14px;
+    opacity: 0.92;
+    margin-bottom: 8px;
+  }
+
+  .hero .addr {
+    display: inline-block;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 15px;
+  }
+
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--accent) 100%);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .step {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  }
+
+  .step:active {
+    transform: scale(0.99);
+  }
+
+  .step.done {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step.done .step-num {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #FFFFFF;
+  }
+
+  .step-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .step-text {
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .step-list {
+    margin-top: 6px;
+    padding-left: 18px;
+    font-size: 14.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .check-pill {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    color: transparent;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    transition: all 0.2s;
+  }
+
+  .step.done .check-pill {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #FFFFFF;
+  }
+
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 15px;
+  }
+
+  .section-card h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .prog-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prog-item {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .prog-item strong {
+    color: var(--text);
+  }
+
+  .prog-item span {
+    color: var(--muted);
+  }
+
+  .warn-card {
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    border-radius: 18px;
+    padding: 15px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  .warn-card strong {
+    color: var(--accent-dark);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drum-spin, .wave-bob { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">VipArenda.by</div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+      <button type="button" class="lang-btn" id="btn-en">EN</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <svg class="drum-scene" viewBox="0 0 112 112" aria-hidden="true">
+      <rect x="12" y="8" width="88" height="96" rx="16" fill="#FFFBF5" stroke="#E5D7C6" stroke-width="3"/>
+      <rect x="22" y="16" width="24" height="9" rx="4" fill="#E5D7C6"/>
+      <circle cx="58" cy="20.5" r="4.5" fill="#7A2338"/>
+      <rect x="68" y="16" width="22" height="9" rx="3" fill="#2C211D"/>
+      <circle cx="56" cy="64" r="30" fill="#2C211D" stroke="#C79246" stroke-width="3.5"/>
+      <clipPath id="drumClip">
+        <circle cx="56" cy="64" r="24"/>
+      </clipPath>
+      <g clip-path="url(#drumClip)">
+        <circle cx="56" cy="64" r="24" fill="#F4EFE6"/>
+        <g class="wave-bob">
+          <path d="M26 66 Q41 58 56 66 T86 66 L86 94 L26 94 Z" fill="#7A2338" opacity="0.22"/>
+        </g>
+        <g class="drum-spin">
+          <rect x="44" y="48" width="12" height="10" rx="4" fill="#C79246" opacity="0.85"/>
+          <rect x="57" y="64" width="13" height="10" rx="4" fill="#7A2338" opacity="0.78"/>
+          <circle cx="45" cy="71" r="4" fill="#FFFFFF" stroke="#C79246" stroke-width="1.5"/>
+          <circle cx="66" cy="51" r="3" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </svg>
+    <h1 id="t-title">Стиральная машина</h1>
+    <div class="model" id="t-subtitle">Beko WSPE7612W · ProSmart Inverter · 7 кг · до 1200 об/мин</div>
+    <div class="addr" id="t-addr">Ул. Братская, дом 11, кв. 167</div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-row">
+      <span id="t-prog-label">Нажимайте на шаги, чтобы отмечать готовность</span>
+      <span id="t-prog-count">0 / 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="steps-container" style="display:flex;flex-direction:column;gap:11px;"></div>
+
+  <div class="section-card">
+    <h2 id="t-programs-title">Основные программы на ручке</h2>
+    <div class="prog-grid" id="programs-container"></div>
+  </div>
+
+  <div class="warn-card" id="t-warn"></div>
+
+  <div class="footer" id="t-footer">VipArenda.by · Приятного отдыха!</div>
+</div>
+
+<script>
+  const DATA = {
+    ru: {
+      title: "Стиральная машина",
+      subtitle: "Beko WSPE7612W · ProSmart Inverter · 7 кг · до 1200 об/мин",
+      addr: "Ул. Братская, дом 11, кв. 167",
+      progLabel: "Нажимайте на шаги, чтобы отмечать готовность",
+      programsTitle: "Основные программы на ручке",
+      footer: "VipArenda.by · Приятного отдыха!",
+      steps: [
+        {
+          title: "Подготовьте вещи перед загрузкой",
+          list: [
+            "очистите одежду от сильных загрязнений (стряхните песок, землю, шерсть животных, крошки и остатки пищи);",
+            "проверьте все карманы и выньте монеты, ключи, салфетки, чеки, заколки и другие посторонние предметы;",
+            "застегните молнии, крючки и пуговицы, снимите металлические булавки и броши, а деликатные вещи положите в мешок для стирки;",
+            "рассортируйте бельё по цвету и типу ткани."
+          ]
+        },
+        {
+          title: "Положите капсулу на дно барабана",
+          text: "Положите 1 капсулу для стирки (или 2 капсулы при полной загрузке до 7 кг / сильных загрязнениях) прямо на дно пустого барабана ближе к задней стенке, а не в выдвижной лоток."
+        },
+        {
+          title: "Загрузите бельё и закройте дверцу",
+          text: "Уложите вещи свободно поверх капсулы, чтобы она полностью растворилась. Сверху оставьте пространство примерно на ширину ладони и плотно закройте люк до щелчка."
+        },
+        {
+          title: "Выберите программу",
+          text: "Поверните круглый переключатель на нужный режим. При желании на дисплее справа можно скорректировать температуру и скорость отжима."
+        },
+        {
+          title: "Запустите стирку",
+          text: "Нажмите кнопку «Старт / Пауза» справа от экрана. По окончании цикла дождитесь разблокировки дверцы, достаньте бельё и оставьте люк слегка приоткрытым."
+        }
+      ],
+      programs: [
+        { name: "Экспресс", desc: "быстрая стирка слабозагрязнённых вещей." },
+        { name: "Микс", desc: "повседневная совместная стирка хлопка и синтетики." },
+        { name: "Хлопок / Хлопок Эко", desc: "постельное бельё, полотенца и плотные хлопковые ткани." },
+        { name: "Синтетика", desc: "рубашки, блузы и одежда из смешанных тканей." },
+        { name: "Шерсть / Ручная стирка / Бережная", desc: "деликатные вещи при низкой температуре и мягком отжиме." }
+      ],
+      warn: "<strong>Важно:</strong> кладите капсулу именно в барабан, а не в лоток. Не используйте порошок для ручной стирки, гель для ручного мытья посуды или обычное мыло и оставляйте сверху место примерно на ширину ладони."
+    },
+    en: {
+      title: "Washing Machine",
+      subtitle: "Beko WSPE7612W · ProSmart Inverter · 7 kg · up to 1200 rpm",
+      addr: "Bratskaya street 11, apt. 167",
+      progLabel: "Tap each step to mark progress",
+      programsTitle: "Main dial programs",
+      footer: "VipArenda.by · Enjoy your stay!",
+      steps: [
+        {
+          title: "Prepare laundry before loading",
+          list: [
+            "remove heavy dirt from clothes (shake off sand, soil, pet hair, crumbs, and food residue);",
+            "check all pockets and remove coins, keys, tissues, receipts, hairpins, and other loose items;",
+            "zip up zippers, fasten hooks and buttons, remove metal pins and brooches, and place delicate items in a laundry bag;",
+            "sort laundry by color and fabric type."
+          ]
+        },
+        {
+          title: "Place a laundry pod at the bottom of the drum",
+          text: "Put 1 laundry pod (or 2 pods for a full 7 kg load / heavily soiled clothes) directly at the back bottom of the empty drum, not into the detergent drawer."
+        },
+        {
+          title: "Load clothes and close the door",
+          text: "Place clothes loosely on top of the pod so it dissolves completely. Leave about a hand's width of space at the top and close the door firmly until it clicks."
+        },
+        {
+          title: "Select a program",
+          text: "Turn the dial to the desired cycle. If needed, adjust temperature and spin speed using the buttons under the display on the right."
+        },
+        {
+          title: "Start the wash",
+          text: "Press Start / Pause to the right of the display. When the cycle finishes, wait for the door to unlock, unload the laundry, and leave the door slightly ajar."
+        }
+      ],
+      programs: [
+        { name: "Express", desc: "quick wash for lightly soiled items." },
+        { name: "Mix", desc: "everyday mixed load of cotton and synthetics." },
+        { name: "Cotton / Cotton Eco", desc: "bed linens, towels, and durable cotton fabrics." },
+        { name: "Synthetics", desc: "shirts, blouses, and blended fabrics." },
+        { name: "Wool / Hand Wash / Gentle", desc: "delicate garments at low temperature and gentle spin." }
+      ],
+      warn: "<strong>Important:</strong> place the laundry pod directly inside the drum, not in the drawer. Do not use hand-wash laundry powder, dishwashing liquid, or regular soap, and leave about a hand's width of free space at the top."
+    }
+  };
+
+  let lang = "ru";
+  let checked = [false, false, false, false, false];
+  let resetTimer = null;
+
+  function scheduleReset() {
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      checked = [false, false, false, false, false];
+      render();
+    }, 5 * 60 * 1000);
+  }
+
+  function render() {
+    const d = DATA[lang];
+    document.documentElement.lang = lang;
+    document.getElementById("t-title").textContent = d.title;
+    document.getElementById("t-subtitle").textContent = d.subtitle;
+    document.getElementById("t-addr").textContent = d.addr;
+    document.getElementById("t-prog-label").textContent = d.progLabel;
+    document.getElementById("t-programs-title").textContent = d.programsTitle;
+    document.getElementById("t-warn").innerHTML = d.warn;
+    document.getElementById("t-footer").textContent = d.footer;
+
+    const doneCount = checked.filter(Boolean).length;
+    document.getElementById("t-prog-count").textContent = doneCount + " / " + d.steps.length;
+    document.getElementById("progress-fill").style.width = ((doneCount / d.steps.length) * 100) + "%";
+
+    const sc = document.getElementById("steps-container");
+    sc.innerHTML = "";
+    d.steps.forEach((s, idx) => {
+      const card = document.createElement("div");
+      card.className = "step" + (checked[idx] ? " done" : "");
+      card.onclick = () => {
+        checked[idx] = !checked[idx];
+        scheduleReset();
+        render();
+      };
+
+      const num = document.createElement("div");
+      num.className = "step-num";
+      num.textContent = String(idx + 1);
+
+      const body = document.createElement("div");
+      body.className = "step-body";
+
+      const title = document.createElement("div");
+      title.className = "step-title";
+      title.textContent = s.title;
+      body.appendChild(title);
+
+      if (s.list) {
+        const ul = document.createElement("ul");
+        ul.className = "step-list";
+        s.list.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      } else {
+        const p = document.createElement("div");
+        p.className = "step-text";
+        p.textContent = s.text;
+        body.appendChild(p);
+      }
+
+      const pill = document.createElement("div");
+      pill.className = "check-pill";
+      pill.textContent = "✓";
+
+      card.appendChild(num);
+      card.appendChild(body);
+      card.appendChild(pill);
+      sc.appendChild(card);
+    });
+
+    const pc = document.getElementById("programs-container");
+    pc.innerHTML = "";
+    d.programs.forEach(pr => {
+      const item = document.createElement("div");
+      item.className = "prog-item";
+      item.innerHTML = "<strong>" + pr.name + "</strong> — <span>" + pr.desc + "</span>";
+      pc.appendChild(item);
+    });
+
+    document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+  }
+
+  document.getElementById("btn-ru").onclick = () => { lang = "ru"; render(); };
+  document.getElementById("btn-en").onclick = () => { lang = "en"; render(); };
+  window.addEventListener("pagehide", () => { checked = [false, false, false, false, false]; });
+
+  render();
+</script>
+</body>
+</html>
