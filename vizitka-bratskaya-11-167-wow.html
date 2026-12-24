@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>VipArenda.by — Братская, 11, кв. 167</title>
+<style>
+  :root {
+    --bg-1: #FFFBF5;
+    --bg-2: #F6ECE0;
+    --bg-3: #EFE4D4;
+    --card: #FFFFFF;
+    --border: #E5D7C6;
+    --text: #1C1512;
+    --muted: #5C4B42;
+    --accent: #7A2338;
+    --accent-dark: #5C1829;
+    --gold: #C79246;
+    --ok: #1E7A4C;
+    --ok-bg: #E7F6EE;
+    --soft-press: #F7E8EC;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--text);
+    background: linear-gradient(155deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-1));
+    background-size: 260% 260%;
+    animation: bgFlow 16s ease-in-out infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  @keyframes bgFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(42px);
+    opacity: 0.36;
+    animation: floatOrb 14s ease-in-out infinite;
+  }
+
+  .orb-1 {
+    width: 240px;
+    height: 240px;
+    background: #E8C59B;
+    top: -60px;
+    right: -50px;
+  }
+
+  .orb-2 {
+    width: 220px;
+    height: 220px;
+    background: #DFBAC4;
+    bottom: 6%;
+    left: -70px;
+    animation-delay: -6s;
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-18px, 22px) scale(1.08); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 14px 36px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(92, 24, 41, 0.06);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(62, 40, 28, 0.07);
+    position: relative;
+    overflow: hidden;
+    animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .card:nth-of-type(2) { animation-delay: 0.06s; }
+  .card:nth-of-type(3) { animation-delay: 0.12s; }
+  .card:nth-of-type(4) { animation-delay: 0.18s; }
+  .card:nth-of-type(5) { animation-delay: 0.24s; }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: sheen 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes sheen {
+    0%, 70% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .subtitle {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .interactive {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--accent), #932E47);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(122, 35, 56, 0.26);
+  }
+
+  .btn-primary:hover,
+  .btn-primary.is-pressed {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    box-shadow: 0 4px 16px rgba(122, 35, 56, 0.42), inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    transform: scale(0.985);
+  }
+
+  .btn-soft {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #FCF9F4;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(62, 40, 28, 0.04);
+  }
+
+  .btn-soft:hover,
+  .btn-soft.is-pressed,
+  .guide-tile:hover,
+  .guide-tile.is-pressed,
+  .msg-btn:hover,
+  .msg-btn.is-pressed,
+  .rules-toggle:hover,
+  .rules-toggle.is-pressed,
+  .lang-btn:hover,
+  .lang-btn.is-pressed {
+    background-color: var(--soft-press);
+    border-color: #D2A8B4;
+    box-shadow: 0 5px 14px rgba(122, 35, 56, 0.14), inset 0 2px 5px rgba(122, 35, 56, 0.1);
+    transform: scale(0.985);
+  }
+
+  .copied-state {
+    background: var(--ok-bg) !important;
+    border-color: #8FD1AE !important;
+    color: var(--ok) !important;
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(122, 35, 56, 0.22);
+    transform: scale(0);
+    animation: rippleAnim 0.55s ease-out forwards;
+    pointer-events: none;
+  }
+
+  .btn-primary .ripple {
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  @keyframes rippleAnim {
+    to { transform: scale(2.8); opacity: 0; }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Animated Wi-Fi icon */
+  .wifi-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .wifi-dot {
+    fill: var(--accent);
+    transform-origin: 14px 22px;
+    animation: wifiDot 2.1s ease-in-out infinite;
+  }
+
+  .wifi-arc {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    opacity: 0.28;
+    animation: wifiWave 2.1s ease-in-out infinite;
+  }
+
+  .wifi-arc-1 { animation-delay: 0.15s; }
+  .wifi-arc-2 { animation-delay: 0.35s; }
+  .wifi-arc-3 { animation-delay: 0.55s; }
+
+  @keyframes wifiDot {
+    0%, 100% { transform: scale(1); fill: var(--accent); }
+    40% { transform: scale(1.28); fill: var(--gold); }
+  }
+
+  @keyframes wifiWave {
+    0%, 100% { opacity: 0.25; stroke: var(--gold); }
+    45% { opacity: 1; stroke: var(--accent); }
+  }
+
+  .wifi-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  .field-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .field-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .badge-action {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #F4E6EA;
+    padding: 5px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* Animated sparkles beside Interactive Guides */
+  .sparkles-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 26px;
+  }
+
+  .sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+
+  .sparkle-1 { width: 20px; height: 20px; fill: var(--gold); }
+  .sparkle-2 { width: 13px; height: 13px; fill: var(--accent); animation-delay: 0.55s; }
+  .sparkle-3 { width: 11px; height: 11px; fill: #D9A85F; animation-delay: 1.1s; }
+
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.68; }
+    50% { transform: scale(1.22) rotate(22deg); opacity: 1; filter: drop-shadow(0 0 5px rgba(199, 146, 70, 0.55)); }
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .guide-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 13px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #FCF9F4;
+    text-decoration: none;
+    color: var(--text);
+    min-height: 116px;
+    box-shadow: 0 3px 10px rgba(62, 40, 28, 0.05);
+  }
+
+  .guide-icon {
+    font-size: 26px;
+    line-height: 1;
+    animation: gentleBob 3.6s ease-in-out infinite;
+  }
+
+  .guide-tile:nth-child(2) .guide-icon {
+    animation-delay: -1.8s;
+  }
+
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .guide-name {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .guide-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .msg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .msg-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: #FCF9F4;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .rules-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #FCF9F4;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .chevron {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  .rules-toggle[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .rules-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #FAF4EC;
+    border: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .rules-panel.open {
+    display: block;
+    animation: riseIn 0.25s ease both;
+  }
+
+  .rules-panel ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .rules-panel li {
+    margin-bottom: 6px;
+  }
+
+  .rules-panel li:last-child {
+    margin-bottom: 0;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 20px);
+    background: var(--text);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div class="brand">VipArenda.by</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn interactive active" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn interactive" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <section class="card hero">
+      <div class="eyebrow" data-i18n="eyebrow">Добро пожаловать</div>
+      <h1 data-i18n="address">Улица Братская, дом 11, квартира 167</h1>
+      <p class="subtitle" data-i18n="subAddress">Bratskaya street 11-167, Minsk</p>
+      <button type="button" class="btn-primary interactive" id="copyAddressBtn" data-copy-type="address">
+        <span>🚕</span>
+        <span class="btn-label" data-i18n="copyAddr">Скопировать адрес для такси</span>
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <svg class="wifi-icon" viewBox="0 0 28 28" aria-hidden="true">
+          <path class="wifi-arc wifi-arc-3" d="M3.5 11.2a15.2 15.2 0 0 1 21 0"/>
+          <path class="wifi-arc wifi-arc-2" d="M7.2 15a10 10 0 0 1 13.6 0"/>
+          <path class="wifi-arc wifi-arc-1" d="M10.8 18.7a4.9 4.9 0 0 1 6.4 0"/>
+          <circle class="wifi-dot" cx="14" cy="22" r="2.1"/>
+        </svg>
+        <h2 class="section-title">Wi-Fi</h2>
+      </div>
+
+      <div class="wifi-stack">
+        <button type="button" class="btn-soft interactive copy-btn" data-copy="2.4G_tFyDgr">
+          <span class="field-meta">
+            <span class="field-label" data-i18n="net24">Сеть 2.4G</span>
+            <span class="field-val">2.4G_tFyDgr</span>
+          </span>
+          <span class="badge-action" data-i18n="netBadge">Сеть</span>
+        </button>
+
+        <button type="button" class="btn-soft interactive copy-btn" data-copy="5G_tFyDgr">
+          <span class="field-meta">
+            <span class="field-label" data-i18n="net5">Сеть 5G</span>
+            <span class="field-val">5G_tFyDgr</span>
+          </span>
+          <span class="badge-action" data-i18n="netBadge">Сеть</span>
+        </button>
+
+        <button type="button" class="btn-soft interactive copy-btn" data-copy="GC09EC63F">
+          <span class="field-meta">
+            <span class="field-label" data-i18n="passLabel">Пароль Wi-Fi</span>
+            <span class="field-val">GC09EC63F</span>
+          </span>
+          <span class="badge-action" data-i18n="copyPass">Копировать пароль</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="guidesTitle">Интерактивные гиды</h2>
+        <span class="sparkles-group" aria-hidden="true">
+          <svg class="sparkle sparkle-1" viewBox="0 0 24 24">
+            <path d="M12 1.5l2.7 7.8L22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7L12 1.5z"/>
+          </svg>
+          <svg class="sparkle sparkle-2" viewBox="0 0 24 24">
+            <path d="M12 1.5l2.7 7.8L22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7L12 1.5z"/>
+          </svg>
+          <svg class="sparkle sparkle-3" viewBox="0 0 24 24">
+            <path d="M12 1.5l2.7 7.8L22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7L12 1.5z"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="guides-grid">
+        <a class="guide-tile interactive" href="https://alfabona13-c.github.io/-coffee/washer-beko-bratskaya.html">
+          <span class="guide-icon" aria-hidden="true">🧺</span>
+          <span>
+            <div class="guide-name" data-i18n="washerTitle">Стиральная машина</div>
+            <div class="guide-sub">Beko WSPE7612W</div>
+          </span>
+        </a>
+
+        <a class="guide-tile interactive" href="https://alfabona13-c.github.io/-coffee/dishwasher-shchemeleva.html">
+          <span class="guide-icon" aria-hidden="true">🍽️</span>
+          <span>
+            <div class="guide-name" data-i18n="dishTitle">Посудомоечная машина</div>
+            <div class="guide-sub" data-i18n="dishSub">4 простых шага</div>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="contactTitle">Связь с хозяйкой</h2>
+      </div>
+
+      <a class="btn-primary interactive" href="tel:+375291110191">
+        <span>📞</span>
+        <span data-i18n="callBtn">Позвонить • +375 29 111 01 91 (A1)</span>
+      </a>
+
+      <div class="msg-grid">
+        <a class="msg-btn interactive" href="https://wa.me/375291110191" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="msg-btn interactive" href="https://t.me/+375291110191" target="_blank" rel="noopener">Telegram</a>
+        <a class="msg-btn interactive" href="viber://chat?number=%2B375291110191">Viber</a>
+        <button type="button" class="msg-btn interactive copy-btn" data-copy="+375291110191" data-i18n="maxBtn">Номер для Max</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <button type="button" class="rules-toggle interactive" id="rulesBtn" aria-expanded="false" aria-controls="rulesPanel">
+        <span data-i18n="rulesTitle">Правила проживания</span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="rules-panel" id="rulesPanel">
+        <ul>
+          <li data-i18n="rule1">Курение в квартире и на балконе строго запрещено.</li>
+          <li data-i18n="rule2">Просим соблюдать тишину с 22:00 до 09:00.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">VipArenda.by • Minsk</div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const dict = {
+    ru: {
+      eyebrow: "Добро пожаловать",
+      address: "Улица Братская, дом 11, квартира 167",
+      subAddress: "Bratskaya street 11-167, Minsk",
+      taxiAddress: "Улица Братская, дом 11, квартира 167",
+      copyAddr: "Скопировать адрес для такси",
+      net24: "Сеть 2.4G",
+      net5: "Сеть 5G",
+      netBadge: "Сеть",
+      passLabel: "Пароль Wi-Fi",
+      copyPass: "Копировать пароль",
+      guidesTitle: "Интерактивные гиды",
+      washerTitle: "Стиральная машина",
+      dishTitle: "Посудомоечная машина",
+      dishSub: "4 простых шага",
+      contactTitle: "Связь с хозяйкой",
+      callBtn: "Позвонить • +375 29 111 01 91 (A1)",
+      maxBtn: "Номер для Max",
+      rulesTitle: "Правила проживания",
+      rule1: "Курение в квартире и на балконе строго запрещено.",
+      rule2: "Просим соблюдать тишину с 22:00 до 09:00.",
+      done: "Готово ✓",
+      toastCopied: "Скопировано в буфер обмена"
+    },
+    en: {
+      eyebrow: "Welcome",
+      address: "Bratskaya street 11, apt. 167",
+      subAddress: "Улица Братская, дом 11, квартира 167, Minsk",
+      taxiAddress: "Bratskaya street 11-167, Minsk",
+      copyAddr: "Copy address for taxi",
+      net24: "2.4G Network",
+      net5: "5G Network",
+      netBadge: "Network",
+      passLabel: "Wi-Fi Password",
+      copyPass: "Copy password",
+      guidesTitle: "Interactive guides",
+      washerTitle: "Washing machine",
+      dishTitle: "Dishwasher",
+      dishSub: "4 simple steps",
+      contactTitle: "Contact host",
+      callBtn: "Call • +375 29 111 01 91 (A1)",
+      maxBtn: "Number for Max",
+      rulesTitle: "House rules",
+      rule1: "Smoking in the apartment and on the balcony is strictly prohibited.",
+      rule2: "Please observe quiet hours from 22:00 to 09:00.",
+      done: "Copied ✓",
+      toastCopied: "Copied to clipboard"
+    }
+  };
+
+  let currentLang = "ru";
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+  }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === lang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[lang][key]) {
+        el.textContent = dict[lang][key];
+      }
+    });
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  function copyText(value, feedbackEl, badgeTarget) {
+    const doneText = dict[currentLang].done;
+    const onSuccess = () => {
+      showToast(dict[currentLang].toastCopied);
+      if (feedbackEl) {
+        feedbackEl.classList.add("copied-state");
+        if (badgeTarget) {
+          const prev = badgeTarget.textContent;
+          badgeTarget.textContent = doneText;
+          setTimeout(() => {
+            badgeTarget.textContent = prev;
+            feedbackEl.classList.remove("copied-state");
+          }, 1250);
+        } else {
+          setTimeout(() => feedbackEl.classList.remove("copied-state"), 1250);
+        }
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(onSuccess).catch(() => fallbackCopy(value, onSuccess));
+    } else {
+      fallbackCopy(value, onSuccess);
+    }
+  }
+
+  function fallbackCopy(value, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = value;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  document.getElementById("copyAddressBtn").addEventListener("click", function () {
+    const label = this.querySelector(".btn-label");
+    copyText(dict[currentLang].taxiAddress, this, label);
+  });
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const badge = this.querySelector(".badge-action") || this;
+      copyText(this.dataset.copy, this, badge);
+    });
+  });
+
+  const rulesBtn = document.getElementById("rulesBtn");
+  const rulesPanel = document.getElementById("rulesPanel");
+  rulesBtn.addEventListener("click", () => {
+    const expanded = rulesBtn.getAttribute("aria-expanded") === "true";
+    rulesBtn.setAttribute("aria-expanded", String(!expanded));
+    rulesPanel.classList.toggle("open", !expanded);
+  });
+
+  document.querySelectorAll(".interactive").forEach((el) => {
+    el.addEventListener("pointerdown", (e) => {
+      el.classList.add("is-pressed");
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement("span");
+      wave.className = "ripple";
+      wave.style.width = size + "px";
+      wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+      wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+      el.appendChild(wave);
+      wave.addEventListener("animationend", () => wave.remove());
+    });
+    const clearPress = () => el.classList.remove("is-pressed");
+    el.addEventListener("pointerup", clearPress);
+    el.addEventListener("pointerleave", clearPress);
+    el.addEventListener("pointercancel", clearPress);
+  });
+</script>
+</body>
+</html>
