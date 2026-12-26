@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Душевая кабина — ул. Немига, 42–67.1 | VipArenda.by</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdfa 52%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0369a1;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .hero {
+      background: linear-gradient(135deg, #bae6fd 0%, #a7f3d0 100%);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.14);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e0f2fe;
+    }
+    .video-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+    }
+    .video-note {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #475569;
+      text-align: center;
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .knob-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      margin-bottom: 10px;
+    }
+    .knob-row:last-child {
+      margin-bottom: 0;
+    }
+    .knob-badge {
+      flex: 0 0 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #ffffff 0%, #cbd5e1 58%, #64748b 100%);
+      border: 2px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+    .knob-text strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 3px;
+      color: #0f172a;
+    }
+    .knob-text span {
+      display: block;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #334155;
+    }
+    .motion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .motion-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .motion-icon {
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .motion-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .motion-box span {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #334155;
+    }
+    .back-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ru"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"],
+    body.en strong[data-lang="en"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">VipArenda.by • Minsk</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-set-lang="ru">RU</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 data-lang="ru">🚿 Душевая кабина</h1>
+      <h1 data-lang="en">🚿 Shower Cabin</h1>
+      <p data-lang="ru">Ул. Немига, дом 42, кв. 67.1</p>
+      <p data-lang="en">Nemiga St. 42, apt. 67.1</p>
+    </div>
+
+    <div class="card">
+      <div class="video-box">
+        <video src="shower-nemiga.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      </div>
+      <p class="video-note" data-lang="ru">Короткое видео повторяется автоматически — при желании нажмите для паузы или звука.</p>
+      <p class="video-note" data-lang="en">The short video loops automatically — tap for pause or sound.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" data-lang="ru">Два круглых «шара»</h2>
+      <h2 class="section-title" data-lang="en">Two round ball handles</h2>
+
+      <div class="knob-row">
+        <div class="knob-badge">▲</div>
+        <div class="knob-text">
+          <strong data-lang="ru">Верхний «шар»</strong>
+          <strong data-lang="en">Upper handle</strong>
+          <span data-lang="ru">Включает верхнюю лейку.</span>
+          <span data-lang="en">Turns on the overhead shower head.</span>
+        </div>
+      </div>
+
+      <div class="knob-row">
+        <div class="knob-badge">▼</div>
+        <div class="knob-text">
+          <strong data-lang="ru">Нижний «шар»</strong>
+          <strong data-lang="en">Lower handle</strong>
+          <span data-lang="ru">Включает лейку на гибком шланге.</span>
+          <span data-lang="en">Turns on the handheld shower on the flexible hose.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" data-lang="ru">Как поворачивать</h2>
+      <h2 class="section-title" data-lang="en">How to turn</h2>
+
+      <div class="motion-grid">
+        <div class="motion-box">
+          <div class="motion-icon">↕️</div>
+          <strong data-lang="ru">Вверх — вниз</strong>
+          <strong data-lang="en">Up — down</strong>
+          <span data-lang="ru">Включить и выключить воду</span>
+          <span data-lang="en">Turn water on and off</span>
+        </div>
+        <div class="motion-box">
+          <div class="motion-icon">↔️</div>
+          <strong data-lang="ru">Вправо — влево</strong>
+          <strong data-lang="en">Right — left</strong>
+          <span data-lang="ru">Горячая и холодная вода</span>
+          <span data-lang="en">Hot and cold water</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="back-btn" href="vizitka-nemiga-42-67-1-wow.html">
+      <span data-lang="ru">← Назад в визитку квартиры</span>
+      <span data-lang="en">← Back to apartment guide</span>
+    </a>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-set-lang');
+        document.body.classList.toggle('en', lang === 'en');
+        document.documentElement.lang = lang;
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>
