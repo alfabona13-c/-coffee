@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>VipArenda.by — ул. Леонида Левина, 1, кв. 192</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VipArenda.by">
+  <meta property="og:title" content="Визитка • ул. Леонида Левина, 1–192">
+  <meta property="og:description" content="Wi-Fi, адрес для такси, контакты и гиды по технике">
+  <meta property="og:image" content="https://alfabona13-c.github.io/-coffee/preview-levina-1-192.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg-top: #f7f4f0;
+      --bg-bot: #ede6de;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --line: rgba(28, 25, 23, 0.08);
+      --shadow-card: 0 18px 42px rgba(24, 24, 27, 0.10), 0 4px 12px rgba(24, 24, 27, 0.05);
+      --shadow-btn: 0 8px 18px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -2px 0 rgba(15, 23, 42, 0.08);
+      --shadow-btn-press: 0 2px 6px rgba(15, 23, 42, 0.12), inset 0 2px 5px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 460px at 15% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(760px 420px at 88% 4%, rgba(20, 184, 166, 0.15), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      padding: 16px 14px 36px;
+    }
+
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero {
+      position: relative;
+      padding: 20px 20px 24px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.34), transparent 44%),
+        radial-gradient(circle at 16% 85%, rgba(45, 212, 191, 0.25), transparent 48%),
+        linear-gradient(145deg, #0f172a 0%, #16263d 54%, #134e4a 100%);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.08) 46%, transparent 66%);
+      background-size: 220% 100%;
+      animation: heroSheen 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heroSheen {
+      0%, 100% { background-position: 120% 0; }
+      50% { background-position: -30% 0; }
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.85);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .apt {
+      position: relative;
+      z-index: 2;
+      margin: 6px 0 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.92);
+    }
+
+    .fx-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      --mx: 50%;
+      --my: 50%;
+      --glow-o: 0;
+    }
+
+    .fx-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(150px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.56), rgba(56, 189, 248, 0.22) 45%, transparent 72%);
+      opacity: var(--glow-o);
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fx-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .fx-btn:hover::after,
+    .fx-btn.is-touched::after {
+      left: 145%;
+    }
+
+    .fx-btn.is-touched,
+    .fx-btn:active {
+      --glow-o: 1;
+      transform: translateY(1px) scale(0.985);
+      box-shadow: var(--shadow-btn-press);
+    }
+
+    .fx-btn > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .taxi-btn {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf2f8 100%);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.28), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .taxi-btn.done {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      color: #14532d;
+      border-color: #86efac;
+    }
+
+    .content {
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 11px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .wifi-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #0ea5e9 0%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .wifi-wave {
+      transform-origin: center;
+      animation: wavePulse 2.4s ease-in-out infinite;
+    }
+
+    .wifi-wave.w2 { animation-delay: 0.25s; }
+    .wifi-wave.w3 { animation-delay: 0.5s; }
+
+    @keyframes wavePulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .wifi-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef5fb 100%);
+      border: 1px solid rgba(14, 165, 233, 0.18);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 8px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wifi-nets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .wifi-chip {
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 15px;
+      padding: 12px 11px;
+      text-align: left;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wifi-chip .band {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .wifi-chip.band5 .band {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .wifi-chip .ssid {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .wifi-chip .hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .wifi-chip.done {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #86efac;
+    }
+
+    .wifi-chip.done .hint {
+      color: #15803d;
+    }
+
+    .pass-btn {
+      width: 100%;
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: 15px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .pass-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pass-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pass-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .pass-pill {
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(145deg, #0f766e 0%, #0284c7 100%);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.28);
+      white-space: nowrap;
+    }
+
+    .pass-btn.done {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #86efac;
+    }
+
+    .pass-btn.done .pass-pill {
+      background: #16a34a;
+      box-shadow: none;
+    }
+
+    .spark {
+      animation: twinkle 2.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .spark-2 { animation-delay: 0.6s; }
+    .spark-3 { animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 92px;
+      padding: 14px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 14.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .tile-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: linear-gradient(145deg, #e0f2fe 0%, #ccfbf1 100%);
+      box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px rgba(14, 165, 233, 0.14);
+    }
+
+    .contact-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+
+    .phone-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .phone-num {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    .phone-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .call-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 9px 20px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .msg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .msg-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -2px 0 rgba(15, 23, 42, 0.14);
+    }
+
+    .msg-wa { background: linear-gradient(145deg, #22c55e 0%, #15803d 100%); }
+    .msg-tg { background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); }
+    .msg-vb { background: linear-gradient(145deg, #8b5cf6 0%, #6d28d9 100%); }
+    .msg-mx { background: linear-gradient(145deg, #4f46e5 0%, #2563eb 100%); }
+
+    .rules {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: var(--shadow-btn);
+      overflow: hidden;
+    }
+
+    .rules summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .rules summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rules-list {
+      padding: 0 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #334155;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding-top: 12px;
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #78716c;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <header class="hero">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-dot"></span>
+            <span>VipArenda.by</span>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="subtitle" data-i18n="subtitle">УЮТНЫЕ АПАРТАМЕНТЫ • МИНСК</div>
+        <h1 data-i18n="street">ул. Леонида Левина, 1</h1>
+        <div class="apt" data-i18n="apt">Квартира 192</div>
+        <button type="button" class="taxi-btn fx-btn" id="copyTaxi">
+          <span>📍</span>
+          <span data-i18n="taxi_btn">Скопировать адрес для такси</span>
+        </button>
+      </header>
+
+      <div class="content">
+        <section>
+          <h2 class="sec-head">
+            <span class="wifi-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path class="wifi-wave w3" d="M2.5 8.8C7.9 4.2 16.1 4.2 21.5 8.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="wifi-wave w2" d="M6 12.6C9.5 9.6 14.5 9.6 18 12.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="wifi-wave w1" d="M9.4 16.2C10.9 14.9 13.1 14.9 14.6 16.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="12" cy="19.3" r="1.6" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Wi-Fi</span>
+          </h2>
+
+          <div class="wifi-panel">
+            <div class="wifi-nets">
+              <button type="button" class="wifi-chip fx-btn copy-chip" data-copy="WLAN_2.4G_7234">
+                <span class="band">2.4 GHz</span>
+                <span class="ssid">WLAN_2.4G_7234</span>
+                <span class="hint" data-i18n="net_tap">Сеть • Нажмите</span>
+              </button>
+              <button type="button" class="wifi-chip band5 fx-btn copy-chip" data-copy="WLAN_5G_7234">
+                <span class="band">5 GHz</span>
+                <span class="ssid">WLAN_5G_7234</span>
+                <span class="hint" data-i18n="net_tap">Сеть • Нажмите</span>
+              </button>
+            </div>
+
+            <button type="button" class="pass-btn fx-btn" id="copyPass" data-copy="DPDPC5657234">
+              <span class="pass-meta">
+                <span class="pass-label" data-i18n="pass_label">Пароль</span>
+                <span class="pass-val">DPDPC5657234</span>
+              </span>
+              <span class="pass-pill" data-i18n="pass_copy">Копировать пароль</span>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-head">
+            <svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true">
+              <path class="spark" fill="#0ea5e9" d="M10 2L12 6.2L16.2 8L12 9.8L10 14L8 9.8L3.8 8L8 6.2L10 2Z"/>
+              <path class="spark spark-2" fill="#0f766e" d="M21 2L22.2 4.8L25 6L22.2 7.2L21 10L19.8 7.2L17 6L19.8 4.8L21 2Z"/>
+              <path class="spark spark-3" fill="#38bdf8" d="M20 14L21 16.5L23.5 17.5L21 18.5L20 21L19 18.5L16.5 17.5L19 16.5L20 14Z"/>
+            </svg>
+            <span data-i18n="guides_title">Интерактивные гиды</span>
+          </h2>
+          <div class="tiles">
+            <a class="tile fx-btn" href="washer-krona-levina-1.html">
+              <span class="tile-ico">🧺</span>
+              <span data-i18n="washer_guide">Стиральная машина KRONA</span>
+            </a>
+            <a class="tile fx-btn" href="dishwasher-shchemeleva.html">
+              <span class="tile-ico">🍽️</span>
+              <span data-i18n="dish_guide">Посудомоечная машина</span>
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <div class="contact-box">
+            <div class="phone-row">
+              <div class="phone-num">+375 29 111 01 91</div>
+              <div class="phone-sub">A1 • Viber • Max • WhatsApp • Telegram</div>
+            </div>
+            <a class="call-btn fx-btn" href="tel:+375291110191">
+              <span>📲</span>
+              <span data-i18n="call_btn">Позвонить</span>
+            </a>
+            <div class="msg-grid">
+              <a class="msg-btn msg-wa fx-btn" href="https://wa.me/375291110191" target="_blank" rel="noopener">
+                <span>WhatsApp</span>
+              </a>
+              <a class="msg-btn msg-tg fx-btn" href="https://t.me/+375291110191" target="_blank" rel="noopener">
+                <span>Telegram</span>
+              </a>
+              <a class="msg-btn msg-vb fx-btn" href="viber://chat?number=%2B375291110191">
+                <span>Viber</span>
+              </a>
+              <button type="button" class="msg-btn msg-mx fx-btn" id="copyMax" data-copy="+375291110191">
+                <span data-i18n="max_btn">Max</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <details class="rules fx-btn">
+          <summary>
+            <span data-i18n="rules_title">Правила проживания</span>
+            <span>▾</span>
+          </summary>
+          <div class="rules-list">
+            <div data-i18n="rule_smoke">🚭 Курение в квартире строго запрещено.</div>
+            <div data-i18n="rule_noise">🔇 Просим соблюдать тишину после 22:00.</div>
+          </div>
+        </details>
+
+        <div class="foot">VipArenda.by • Minsk</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const i18n = {
+      ru: {
+        subtitle: "УЮТНЫЕ АПАРТАМЕНТЫ • МИНСК",
+        street: "ул. Леонида Левина, 1",
+        apt: "Квартира 192",
+        taxi: "Минск, ул. Леонида Левина, 1, кв. 192",
+        taxi_btn: "Скопировать адрес для такси",
+        done: "Готово ✓",
+        net_tap: "Сеть • Нажмите",
+        pass_label: "Пароль",
+        pass_copy: "Копировать пароль",
+        guides_title: "Интерактивные гиды",
+        washer_guide: "Стиральная машина KRONA",
+        dish_guide: "Посудомоечная машина",
+        call_btn: "Позвонить",
+        max_btn: "Max",
+        max_copied: "Max: скопирован ✓",
+        rules_title: "Правила проживания",
+        rule_smoke: "🚭 Курение в квартире строго запрещено.",
+        rule_noise: "🔇 Просим соблюдать тишину после 22:00."
+      },
+      en: {
+        subtitle: "COZY APARTMENTS • MINSK",
+        street: "1 Leonid Levin St.",
+        apt: "Apartment 192",
+        taxi: "Minsk, 1 Leonid Levin Street, apt. 192",
+        taxi_btn: "Copy address for taxi",
+        done: "Copied ✓",
+        net_tap: "Network • Tap",
+        pass_label: "Password",
+        pass_copy: "Copy password",
+        guides_title: "Interactive guides",
+        washer_guide: "KRONA Washing Machine",
+        dish_guide: "Dishwasher",
+        call_btn: "Call",
+        max_btn: "Max",
+        max_copied: "Max: copied ✓",
+        rules_title: "House rules",
+        rule_smoke: "🚭 Smoking in the apartment is strictly prohibited.",
+        rule_noise: "🔇 Please keep quiet after 22:00."
+      }
+    };
+
+    let lang = "ru";
+
+    function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(value);
+      }
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      return Promise.resolve();
+    }
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === next);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (i18n[next][key]) el.textContent = i18n[next][key];
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".fx-btn").forEach((el) => {
+      const updateSpot = (e) => {
+        const rect = el.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        el.style.setProperty("--mx", (pt.clientX - rect.left) + "px");
+        el.style.setProperty("--my", (pt.clientY - rect.top) + "px");
+      };
+      el.addEventListener("pointermove", (e) => {
+        updateSpot(e);
+        el.style.setProperty("--glow-o", "0.85");
+      });
+      el.addEventListener("pointerdown", (e) => {
+        updateSpot(e);
+        el.classList.add("is-touched");
+        el.style.setProperty("--glow-o", "1");
+      });
+      const clearSpot = () => {
+        el.classList.remove("is-touched");
+        el.style.setProperty("--glow-o", "0");
+      };
+      el.addEventListener("pointerup", clearSpot);
+      el.addEventListener("pointercancel", clearSpot);
+      el.addEventListener("pointerleave", clearSpot);
+    });
+
+    const taxiBtn = document.getElementById("copyTaxi");
+    taxiBtn.addEventListener("click", () => {
+      copyText(i18n[lang].taxi).then(() => {
+        const label = taxiBtn.querySelector("[data-i18n]");
+        taxiBtn.classList.add("done");
+        label.textContent = i18n[lang].done;
+        setTimeout(() => {
+          taxiBtn.classList.remove("done");
+          label.textContent = i18n[lang].taxi_btn;
+        }, 1800);
+      });
+    });
+
+    document.querySelectorAll(".copy-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        copyText(chip.dataset.copy).then(() => {
+          const hint = chip.querySelector(".hint");
+          chip.classList.add("done");
+          hint.textContent = i18n[lang].done;
+          setTimeout(() => {
+            chip.classList.remove("done");
+            hint.textContent = i18n[lang].net_tap;
+          }, 1800);
+        });
+      });
+    });
+
+    const passBtn = document.getElementById("copyPass");
+    passBtn.addEventListener("click", () => {
+      copyText(passBtn.dataset.copy).then(() => {
+        const pill = passBtn.querySelector(".pass-pill");
+        passBtn.classList.add("done");
+        pill.textContent = i18n[lang].done;
+        setTimeout(() => {
+          passBtn.classList.remove("done");
+          pill.textContent = i18n[lang].pass_copy;
+        }, 1800);
+      });
+    });
+
+    const maxBtn = document.getElementById("copyMax");
+    maxBtn.addEventListener("click", () => {
+      copyText(maxBtn.dataset.copy).then(() => {
+        const span = maxBtn.querySelector("span");
+        span.textContent = i18n[lang].max_copied;
+        setTimeout(() => {
+          span.textContent = i18n[lang].max_btn;
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
