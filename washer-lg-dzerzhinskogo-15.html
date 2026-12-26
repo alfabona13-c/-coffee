@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VipArenda.by — LG Direct Drive • пр-т Дзержинского, 15, кв. 189</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --mint: #10b981;
+      --line: #dbeafe;
+      --warn-bg: #fff7ed;
+      --warn-line: #fdba74;
+      --warn-ink: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 48%, #f8fafc 100%);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #bae6fd 0%, #bbf7d0 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 26px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0369a1;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .lang {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .hero-grid {
+      display: table;
+      width: 100%;
+    }
+    .hero-art {
+      display: table-cell;
+      width: 124px;
+      vertical-align: middle;
+    }
+    .hero-copy {
+      display: table-cell;
+      vertical-align: middle;
+      padding-left: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+    .sub {
+      margin: 0;
+      font-size: 15px;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.9; }
+      100% { transform: translateY(-10px); opacity: 0.25; }
+    }
+    .washer-svg {
+      animation: wobble 2.6s ease-in-out infinite;
+      transform-origin: 60px 66px;
+      display: block;
+    }
+    .swirl {
+      animation: spin 5.5s linear infinite;
+      transform-origin: 60px 72px;
+    }
+    .bubble {
+      animation: floatUp 2.4s ease-in-out infinite alternate;
+    }
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+    .track {
+      height: 10px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step.done {
+      background: #ecfdf5;
+      border-color: #34d399;
+    }
+    .badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step.done .badge {
+      background: var(--mint);
+      color: #ffffff;
+    }
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .step-desc {
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .prog {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
+    }
+    .prog:last-child {
+      border-bottom: 0;
+      padding-bottom: 2px;
+    }
+    .prog-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+    .prog-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-line);
+      color: var(--warn-ink);
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="top-bar">
+        <span class="brand">VipArenda.by</span>
+        <div class="lang">
+          <button id="btn-ru" type="button" class="active">RU</button>
+          <button id="btn-en" type="button">EN</button>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-art">
+          <svg class="washer-svg" width="118" height="126" viewBox="0 0 120 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="10" width="96" height="108" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5"/>
+            <rect x="22" y="20" width="26" height="14" rx="6" fill="#E0F2FE" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="63" cy="27" r="7" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
+            <rect x="76" y="21" width="22" height="12" rx="5" fill="#0F172A"/>
+            <circle cx="83" cy="27" r="2.2" fill="#4ADE80"/>
+            <circle cx="91" cy="27" r="2.2" fill="#38BDF8"/>
+            <circle cx="60" cy="72" r="32" fill="#BAE6FD" stroke="#0F172A" stroke-width="4.5"/>
+            <circle cx="60" cy="72" r="24" fill="#38BDF8"/>
+            <g class="swirl">
+              <path d="M40 74C47 65 55 81 63 72C70 64 76 76 81 71" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="51" cy="60" r="4" fill="#FFFFFF"/>
+              <circle cx="71" cy="82" r="3.5" fill="#FFFFFF"/>
+              <circle cx="66" cy="59" r="3" fill="#FEF08A"/>
+            </g>
+            <circle cx="51" cy="69" r="2.4" fill="#0F172A"/>
+            <circle cx="69" cy="69" r="2.4" fill="#0F172A"/>
+            <ellipse cx="45" cy="74" rx="4" ry="2.4" fill="#FDA4AF"/>
+            <ellipse cx="75" cy="74" rx="4" ry="2.4" fill="#FDA4AF"/>
+            <path d="M54 76C57 80 63 80 66 76" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <circle class="bubble" cx="24" cy="48" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+            <circle class="bubble" cx="98" cy="45" r="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <h1 id="title"></h1>
+          <p id="subtitle" class="sub"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-head">
+        <span id="prog-label"></span>
+        <span id="prog-count">0 / 5</span>
+      </div>
+      <div class="track"><div id="prog-fill" class="fill"></div></div>
+    </div>
+
+    <div class="card">
+      <h2 id="steps-heading"></h2>
+      <div id="steps-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="programs-heading"></h2>
+      <div id="programs-list"></div>
+    </div>
+
+    <div id="warning-box" class="warn"></div>
+  </div>
+
+  <script>
+    const copy = {
+      ru: {
+        title: "Стиральная машина LG Direct Drive",
+        subtitle: "пр-т Дзержинского, дом 15, кв. 189 • Нажимайте на шаги по порядку",
+        progLabel: "Готовность запуска",
+        stepsHeading: "5 шагов для запуска стирки",
+        programsHeading: "Основные программы",
+        warning: "Важно: используйте только средства для стиральных машин-автоматов. Порошок для ручной стирки даёт обильную пену и может привести к протечке.",
+        steps: [
+          {
+            t: "Подготовьте вещи и проверьте карманы",
+            d: "Очистите одежду от шерсти, крошек и ниток, достаньте монеты, ключи, чеки и салфетки. Застегните молнии и загрузите барабан свободно, не утрамбовывая."
+          },
+          {
+            t: "Добавьте средство для стирки",
+            d: "Капсулу положите сразу на дно пустого барабана под бельё. Гель или порошок для автомата залейте/насыпьте в левый отсек выдвижного лотка."
+          },
+          {
+            t: "Включите машину и выберите режим",
+            d: "Плотно закройте дверцу до щелчка, нажмите кнопку питания слева и поверните круглую ручку на нужную программу."
+          },
+          {
+            t: "Запустите стирку",
+            d: "Нажмите кнопку «Старт / Пауза» справа — дверца заблокируется, и машина сама взвесит бельё перед подачей воды."
+          },
+          {
+            t: "После окончания цикла",
+            d: "Дождитесь звукового сигнала и разблокировки дверцы, достаньте бельё и оставьте дверцу слегка приоткрытой для проветривания."
+          }
+        ],
+        programs: [
+          { n: "Быстро 30", d: "Короткий цикл для лёгкого освежения слабозагрязнённых вещей." },
+          { n: "Повседневная / Смешанные ткани", d: "Универсальный вариант на каждый день для хлопка и синтетики вместе." },
+          { n: "Хлопок", d: "Полотенца, постельное бельё и плотные хлопковые вещи." },
+          { n: "Синтетика", d: "Рубашки, спортивная одежда и вещи из смешанных волокон." },
+          { n: "Деликатная / Шерсть", d: "Бережная стирка тонких тканей и трикотажа на низких оборотах." }
+        ]
+      },
+      en: {
+        title: "LG Direct Drive Washing Machine",
+        subtitle: "15 Dzerzhinskogo Ave, apt. 189 • Tap each step as you go",
+        progLabel: "Start checklist",
+        stepsHeading: "5 steps to start a wash",
+        programsHeading: "Main programs",
+        warning: "Important: use detergent for automatic washing machines only. Hand-wash powder creates excess foam and can cause leaks.",
+        steps: [
+          {
+            t: "Prepare clothes and check pockets",
+            d: "Brush off lint and pet hair, empty coins, keys, receipts, and tissues. Zip up zippers and load the drum loosely without packing it tight."
+          },
+          {
+            t: "Add detergent",
+            d: "Place a laundry pod directly at the bottom of the empty drum under the clothes. Pour liquid or automatic powder into the left drawer compartment."
+          },
+          {
+            t: "Power on and choose a cycle",
+            d: "Close the door firmly until it clicks, press the power button on the left, and turn the center dial to the desired program."
+          },
+          {
+            t: "Start the wash",
+            d: "Press Start / Pause on the right — the door locks and the machine weighs the load before filling with water."
+          },
+          {
+            t: "When the cycle finishes",
+            d: "Wait for the chime and door unlock, remove your laundry, and leave the door slightly ajar to air out."
+          }
+        ],
+        programs: [
+          { n: "Quick 30", d: "Short refresh cycle for lightly worn clothes." },
+          { n: "Mix / Daily", d: "Everyday cycle for mixed cotton and synthetic loads." },
+          { n: "Cotton", d: "Towels, bed linen, and sturdy cotton fabrics." },
+          { n: "Synthetics", d: "Shirts, activewear, and blended fabrics." },
+          { n: "Delicate / Wool", d: "Gentle wash with low spin speed for delicate fabrics." }
+        ]
+      }
+    };
+
+    let lang = "ru";
+    let checked = [false, false, false, false, false];
+    let resetTimer = null;
+
+    function scheduleReset() {
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        checked = [false, false, false, false, false];
+        render();
+      }, 300000);
+    }
+
+    function render() {
+      const c = copy[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("title").textContent = c.title;
+      document.getElementById("subtitle").textContent = c.subtitle;
+      document.getElementById("prog-label").textContent = c.progLabel;
+      document.getElementById("steps-heading").textContent = c.stepsHeading;
+      document.getElementById("programs-heading").textContent = c.programsHeading;
+      document.getElementById("warning-box").textContent = c.warning;
+
+      const doneCount = checked.filter(Boolean).length;
+      document.getElementById("prog-count").textContent = doneCount + " / 5";
+      document.getElementById("prog-fill").style.width = (doneCount * 20) + "%";
+
+      const list = document.getElementById("steps-list");
+      list.innerHTML = "";
+      c.steps.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step" + (checked[i] ? " done" : "");
+        btn.innerHTML =
+          '<span class="badge">' + (checked[i] ? "✓" : (i + 1)) + "</span>" +
+          '<span><div class="step-title">' + s.t + '</div><div class="step-desc">' + s.d + "</div></span>";
+        btn.onclick = () => {
+          checked[i] = !checked[i];
+          scheduleReset();
+          render();
+        };
+        list.appendChild(btn);
+      });
+
+      const plist = document.getElementById("programs-list");
+      plist.innerHTML = "";
+      c.programs.forEach((p) => {
+        const item = document.createElement("div");
+        item.className = "prog";
+        item.innerHTML =
+          '<div class="prog-name">' + p.n + '</div>' +
+          '<div class="prog-desc">' + p.d + "</div>";
+        plist.appendChild(item);
+      });
+
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    document.getElementById("btn-ru").onclick = () => { lang = "ru"; render(); };
+    document.getElementById("btn-en").onclick = () => { lang = "en"; render(); };
+    window.addEventListener("pagehide", () => { checked = [false, false, false, false, false]; });
+    render();
+  </script>
+
+  <div style="text-align:center;margin:24px 0 32px;">
+    <a href="vizitka-dzerzhinskogo-15-189-wow.html"
+       onclick="if(history.length>1){history.back();return false;}"
+       style="display:inline-block;padding:13px 22px;border-radius:14px;background:#0284c7;color:#fff;text-decoration:none;font-weight:600;font-size:16px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
+      ← Назад в визитку / Back
+    </a>
+  </div>
+</body>
+</html>
