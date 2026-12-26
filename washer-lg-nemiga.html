@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VipArenda.by — LG Direct Drive 6 kg (ул. Немига, 42, кв. 67.1)</title>
+  <style>
+    :root {
+      --bg: #f3f9fc;
+      --surface: #ffffff;
+      --surface-soft: #eaf4fa;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --mint: #0d9488;
+      --mint-soft: #ccfbf1;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #d6e6f2;
+      --radius: 20px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #e8f5fc 0%, var(--bg) 320px, #f6fafc 100%);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.58;
+      padding: 16px 14px 44px;
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--accent-dark);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #dcecf6;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.18);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #0ea5e9 0%, #0284c7 62%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .washer-art {
+      flex: 0 0 124px;
+      width: 124px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .washer-svg {
+      width: 124px;
+      height: 132px;
+      overflow: visible;
+    }
+
+    .washer-body {
+      animation: gentleBounce 2.8s ease-in-out infinite;
+      transform-origin: 62px 120px;
+    }
+
+    .drum-spin {
+      animation: spinDrum 4.2s linear infinite;
+      transform-origin: 62px 79px;
+    }
+
+    .bubble-1 {
+      animation: floatBubble 2.6s ease-in-out infinite;
+    }
+
+    .bubble-2 {
+      animation: floatBubble 3.2s ease-in-out 0.6s infinite;
+    }
+
+    .bubble-3 {
+      animation: floatBubble 2.9s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes spinDrum {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-2px) rotate(-0.8deg); }
+      75% { transform: translateY(-2px) rotate(0.8deg); }
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.92; }
+      50% { transform: translateY(-7px) scale(1.1); opacity: 1; }
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      line-height: 1.24;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .progress-count {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2eff7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9 0%, #14b8a6 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-note {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+
+    .step:active {
+      transform: scale(0.99);
+    }
+
+    .step.done {
+      border-color: var(--mint);
+      background: #f0fdfa;
+    }
+
+    .check {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 2.5px solid #93c5fd;
+      background: #f8fcff;
+      color: var(--accent-dark);
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .step.done .check {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #ffffff;
+    }
+
+    .step-content h2 {
+      font-size: 19px;
+      line-height: 1.32;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-content p,
+    .step-content li {
+      font-size: 17px;
+      line-height: 1.56;
+      color: #1e293b;
+    }
+
+    .step-content ul {
+      margin-top: 6px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prog-item {
+      background: var(--surface-soft);
+      border: 1px solid #d4e8f5;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .prog-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .prog-desc {
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .warn {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      color: var(--warn-text);
+    }
+
+    .warn h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #9a3412;
+    }
+
+    .warn ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 17px;
+      line-height: 1.52;
+      color: #7c2d12;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 440px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">VipArenda.by • Minsk</div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="washer-art" aria-hidden="true">
+        <svg class="washer-svg" viewBox="0 0 124 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="bubble-1">
+            <circle cx="18" cy="24" r="7" fill="#ffffff" fill-opacity="0.82"/>
+            <circle cx="16" cy="22" r="2.2" fill="#e0f2fe"/>
+          </g>
+          <g class="bubble-2">
+            <circle cx="107" cy="18" r="9" fill="#ffffff" fill-opacity="0.85"/>
+            <circle cx="104" cy="15" r="2.8" fill="#e0f2fe"/>
+          </g>
+          <g class="bubble-3">
+            <circle cx="111" cy="40" r="5" fill="#ccfbf1" fill-opacity="0.9"/>
+          </g>
+
+          <g class="washer-body">
+            <rect x="24" y="114" width="16" height="9" rx="4.5" fill="#0f172a"/>
+            <rect x="84" y="114" width="16" height="9" rx="4.5" fill="#0f172a"/>
+
+            <rect x="16" y="18" width="92" height="100" rx="22" fill="#ffffff" stroke="#0f172a" stroke-width="4.5"/>
+            <rect x="20" y="22" width="84" height="26" rx="14" fill="#e0f2fe"/>
+            <line x1="18" y1="49" x2="106" y2="49" stroke="#0f172a" stroke-width="3.5"/>
+
+            <rect x="27" y="29" width="24" height="13" rx="6" fill="#bae6fd" stroke="#0f172a" stroke-width="2.6"/>
+            <line x1="34" y1="35.5" x2="44" y2="35.5" stroke="#0369a1" stroke-width="2.6" stroke-linecap="round"/>
+
+            <circle cx="66" cy="35.5" r="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2.8"/>
+            <line x1="66" y1="35.5" x2="70.5" y2="31" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+
+            <circle cx="84" cy="35.5" r="3.6" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="95" cy="35.5" r="3.6" fill="#2dd4bf" stroke="#0f172a" stroke-width="2"/>
+
+            <circle cx="62" cy="81" r="27" fill="#38bdf8" stroke="#0f172a" stroke-width="4.5"/>
+            <circle cx="62" cy="81" r="20.5" fill="#e0f2fe" stroke="#0f172a" stroke-width="3.2"/>
+
+            <g class="drum-spin">
+              <path d="M43 81C48 74 56 74 62 81C68 88 76 88 81 81C81 92 72.5 100.5 62 100.5C51.5 100.5 43 92 43 81Z" fill="#0ea5e9" fill-opacity="0.72"/>
+              <circle cx="53" cy="76" r="4.5" fill="#ffffff"/>
+              <circle cx="70" cy="85" r="5" fill="#ffffff" fill-opacity="0.9"/>
+              <circle cx="61" cy="91" r="3.2" fill="#fde047"/>
+            </g>
+
+            <circle cx="55.5" cy="77.5" r="2.4" fill="#0f172a"/>
+            <circle cx="68.5" cy="77.5" r="2.4" fill="#0f172a"/>
+            <path d="M57 83.5C58.8 86 65.2 86 67 83.5" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="51" cy="81.5" r="2.3" fill="#fda4af" fill-opacity="0.8"/>
+            <circle cx="73" cy="81.5" r="2.3" fill="#fda4af" fill-opacity="0.8"/>
+
+            <rect x="85" y="74" width="6" height="14" rx="3" fill="#0284c7" stroke="#0f172a" stroke-width="2.2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="hero-pill" data-i18n="addr">ул. Немига, 42, кв. 67.1</div>
+        <h1 data-i18n="title">LG Direct Drive 6 kg</h1>
+        <p data-i18n="subtitle">Простая памятка по стирке в 5 шагов</p>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="progress-head">
+        <span class="progress-title" data-i18n="progressLabel">Отмечайте шаги по порядку</span>
+        <span class="progress-count" id="progress-count">0 / 5</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-note" data-i18n="progressNote">Отметки сбросятся сами через 5 минут или после закрытия страницы.</p>
+    </section>
+
+    <div class="step-list" id="step-list">
+      <button type="button" class="step" data-step="1" onclick="toggleStep(this)">
+        <span class="check" aria-hidden="true">1</span>
+        <div class="step-content">
+          <h2 data-i18n="s1Title">Подготовьте вещи перед загрузкой</h2>
+          <ul>
+            <li data-i18n="s1a">Очистите одежду от сильных загрязнений: стряхните песок, землю, шерсть и крошки.</li>
+            <li data-i18n="s1b">Проверьте все карманы и выньте монеты, ключи, чеки, салфетки и заколки.</li>
+            <li data-i18n="s1c">Застегните молнии и пуговицы, а тонкие вещи положите в мешок для стирки.</li>
+            <li data-i18n="s1d">Разделите бельё по цвету и типу ткани.</li>
+          </ul>
+        </div>
+      </button>
+
+      <button type="button" class="step" data-step="2" onclick="toggleStep(this)">
+        <span class="check" aria-hidden="true">2</span>
+        <div class="step-content">
+          <h2 data-i18n="s2Title">Добавьте средство для стирки</h2>
+          <p data-i18n="s2Body">Капсулу положите прямо на дно пустого барабана ближе к задней стенке. Если используете гель или порошок для автомата — налейте или насыпьте в левый большой отсек лотка.</p>
+        </div>
+      </button>
+
+      <button type="button" class="step" data-step="3" onclick="toggleStep(this)">
+        <span class="check" aria-hidden="true">3</span>
+        <div class="step-content">
+          <h2 data-i18n="s3Title">Загрузите бельё и закройте дверцу</h2>
+          <p data-i18n="s3Body">Укладывайте вещи свободно (до 6 кг). Сверху должно оставаться место примерно на ширину ладони — так бельё лучше отстирается и прополощется.</p>
+        </div>
+      </button>
+
+      <button type="button" class="step" data-step="4" onclick="toggleStep(this)">
+        <span class="check" aria-hidden="true">4</span>
+        <div class="step-content">
+          <h2 data-i18n="s4Title">Выберите программу на диске</h2>
+          <p data-i18n="s4Body">Нажмите кнопку питания и поверните круглый переключатель на нужный режим (подсказка по режимам есть ниже).</p>
+        </div>
+      </button>
+
+      <button type="button" class="step" data-step="5" onclick="toggleStep(this)">
+        <span class="check" aria-hidden="true">5</span>
+        <div class="step-content">
+          <h2 data-i18n="s5Title">Нажмите «Старт / Пауза»</h2>
+          <p data-i18n="s5Body">Дверца заблокируется автоматически. После сигнала окончания подождите 1–2 минуты до щелчка замка и оставьте дверцу слегка приоткрытой.</p>
+        </div>
+      </button>
+    </div>
+
+    <section class="card">
+      <h2 class="section-title" data-i18n="progTitle">Основные программы</h2>
+      <div class="prog-list">
+        <div class="prog-item">
+          <div class="prog-name" data-i18n="p1Name">Быстро 30</div>
+          <div class="prog-desc" data-i18n="p1Desc">Освежить слегка ношеные вещи за полчаса при небольшой загрузке.</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-name" data-i18n="p2Name">Повседневная / Смешанные ткани</div>
+          <div class="prog-desc" data-i18n="p2Desc">Удобный режим на каждый день для футболок, брюк и смешанного белья.</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-name" data-i18n="p3Name">Хлопок</div>
+          <div class="prog-desc" data-i18n="p3Desc">Полотенца, постельное бельё и плотные хлопковые вещи.</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-name" data-i18n="p4Name">Синтетика</div>
+          <div class="prog-desc" data-i18n="p4Desc">Рубашки, спортивная одежда и ткани, которые легко мнутся.</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-name" data-i18n="p5Name">Деликатная / Шерсть</div>
+          <div class="prog-desc" data-i18n="p5Desc">Бережная стирка в прохладной воде с мягким отжимом.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="warn">
+      <h2 data-i18n="warnTitle">Важно помнить</h2>
+      <ul>
+        <li data-i18n="w1">Не используйте порошок для ручной стирки, обычное мыло и средство для посуды — они дают слишком много пены.</li>
+        <li data-i18n="w2">Не кладите капсулу в выдвижной лоток — она должна растворяться прямо в барабане.</li>
+        <li data-i18n="w3">Не перегружайте барабан: тяжёлые пледы и плотные куртки лучше стирать отдельно.</li>
+      </ul>
+    </section>
+
+    <div class="footer">VipArenda.by • Minsk</div>
+  </div>
+
+  <script>
+    const translations = {
+      ru: {
+        addr: "ул. Немига, 42, кв. 67.1",
+        title: "LG Direct Drive 6 kg",
+        subtitle: "Простая памятка по стирке в 5 шагов",
+        progressLabel: "Отмечайте шаги по порядку",
+        progressNote: "Отметки сбросятся сами через 5 минут или после закрытия страницы.",
+        s1Title: "Подготовьте вещи перед загрузкой",
+        s1a: "Очистите одежду от сильных загрязнений: стряхните песок, землю, шерсть и крошки.",
+        s1b: "Проверьте все карманы и выньте монеты, ключи, чеки, салфетки и заколки.",
+        s1c: "Застегните молнии и пуговицы, а тонкие вещи положите в мешок для стирки.",
+        s1d: "Разделите бельё по цвету и типу ткани.",
+        s2Title: "Добавьте средство для стирки",
+        s2Body: "Капсулу положите прямо на дно пустого барабана ближе к задней стенке. Если используете гель или порошок для автомата — налейте или насыпьте в левый большой отсек лотка.",
+        s3Title: "Загрузите бельё и закройте дверцу",
+        s3Body: "Укладывайте вещи свободно (до 6 кг). Сверху должно оставаться место примерно на ширину ладони — так бельё лучше отстирается и прополощется.",
+        s4Title: "Выберите программу на диске",
+        s4Body: "Нажмите кнопку питания и поверните круглый переключатель на нужный режим (подсказка по режимам есть ниже).",
+        s5Title: "Нажмите «Старт / Пауза»",
+        s5Body: "Дверца заблокируется автоматически. После сигнала окончания подождите 1–2 минуты до щелчка замка и оставьте дверцу слегка приоткрытой.",
+        progTitle: "Основные программы",
+        p1Name: "Быстро 30",
+        p1Desc: "Освежить слегка ношеные вещи за полчаса при небольшой загрузке.",
+        p2Name: "Повседневная / Смешанные ткани",
+        p2Desc: "Удобный режим на каждый день для футболок, брюк и смешанного белья.",
+        p3Name: "Хлопок",
+        p3Desc: "Полотенца, постельное бельё и плотные хлопковые вещи.",
+        p4Name: "Синтетика",
+        p4Desc: "Рубашки, спортивная одежда и ткани, которые легко мнутся.",
+        p5Name: "Деликатная / Шерсть",
+        p5Desc: "Бережная стирка в прохладной воде с мягким отжимом.",
+        warnTitle: "Важно помнить",
+        w1: "Не используйте порошок для ручной стирки, обычное мыло и средство для посуды — они дают слишком много пены.",
+        w2: "Не кладите капсулу в выдвижной лоток — она должна растворяться прямо в барабане.",
+        w3: "Не перегружайте барабан: тяжёлые пледы и плотные куртки лучше стирать отдельно."
+      },
+      en: {
+        addr: "Nemiga St. 42, apt. 67.1",
+        title: "LG Direct Drive 6 kg",
+        subtitle: "Easy 5-step laundry guide",
+        progressLabel: "Check off each step as you go",
+        progressNote: "Checkmarks reset automatically after 5 minutes or when you close the page.",
+        s1Title: "Prepare clothes before loading",
+        s1a: "Brush off heavy dirt such as sand, soil, pet hair, and crumbs.",
+        s1b: "Empty all pockets: remove coins, keys, receipts, tissues, and hair clips.",
+        s1c: "Close zippers and buttons, and put delicate items into a laundry bag.",
+        s1d: "Sort laundry by color and fabric type.",
+        s2Title: "Add laundry detergent",
+        s2Body: "Place a detergent pod directly at the bottom back of the empty drum. For liquid or machine powder, use the large left compartment of the drawer.",
+        s3Title: "Load laundry and close the door",
+        s3Body: "Load clothes loosely (up to 6 kg). Leave about a hand's width of space at the top so items wash and rinse well.",
+        s4Title: "Pick a cycle on the dial",
+        s4Body: "Press the power button and turn the dial to your cycle (see the quick list below).",
+        s5Title: "Press Start / Pause",
+        s5Body: "The door locks automatically. When the chime sounds, wait 1–2 minutes for the unlock click and leave the door slightly ajar.",
+        progTitle: "Main cycles",
+        p1Name: "Quick 30",
+        p1Desc: "Refresh lightly worn clothes in 30 minutes with a small load.",
+        p2Name: "Mix / Daily Wash",
+        p2Desc: "Everyday cycle for T-shirts, pants, and mixed fabrics.",
+        p3Name: "Cotton",
+        p3Desc: "Towels, bed linen, and sturdy cotton clothes.",
+        p4Name: "Synthetics / Easy Care",
+        p4Desc: "Shirts, sportswear, and wrinkle-prone fabrics.",
+        p5Name: "Delicate / Wool",
+        p5Desc: "Gentle cool wash with a soft spin.",
+        warnTitle: "Good to know",
+        w1: "Do not use hand-wash detergent powder, regular soap, or dish liquid — they create too much foam.",
+        w2: "Do not put detergent pods in the drawer — place them straight into the drum.",
+        w3: "Do not overload the drum: wash heavy blankets and thick jackets separately."
+      }
+    };
+
+    let resetTimer = null;
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    function updateProgress() {
+      const steps = document.querySelectorAll(".step");
+      const doneCount = document.querySelectorAll(".step.done").length;
+      document.getElementById("progress-count").textContent = doneCount + " / " + steps.length;
+      document.getElementById("progress-fill").style.width = ((doneCount / steps.length) * 100) + "%";
+    }
+
+    function resetSteps() {
+      document.querySelectorAll(".step").forEach((btn) => {
+        btn.classList.remove("done");
+        btn.querySelector(".check").textContent = btn.getAttribute("data-step");
+      });
+      updateProgress();
+    }
+
+    function toggleStep(btn) {
+      const isDone = btn.classList.toggle("done");
+      btn.querySelector(".check").textContent = isDone ? "✓" : btn.getAttribute("data-step");
+      updateProgress();
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(resetSteps, 5 * 60 * 1000);
+    }
+
+    window.addEventListener("pagehide", resetSteps);
+  </script>
+</body>
+</html>
