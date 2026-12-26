@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стиральная машина KRONA — ул. Левина, 1, кв. 192</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --mint: #0f766e;
+      --mint-soft: #ccfbf1;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-ink: #9a3412;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e8f1fa 0%, var(--bg) 38%, #f8fafc 100%);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 62%, #0c4a6e 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    /* Realistic KRONA washer animation */
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0 2px;
+    }
+    .washer {
+      width: 246px;
+      height: 256px;
+      background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 65%, #dce4ee 100%);
+      border-radius: 18px;
+      padding: 12px 12px 14px;
+      box-shadow:
+        0 20px 36px rgba(2, 6, 23, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 10px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+    .fascia {
+      height: 44px;
+      display: grid;
+      grid-template-columns: 62px 44px 1fr;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .drawer {
+      height: 30px;
+      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #334155;
+      box-shadow: inset 0 -2px 2px rgba(15, 23, 42, 0.06);
+    }
+    .dial {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #cbd5e1);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.18);
+      position: relative;
+    }
+    .dial::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 11px;
+      background: #0284c7;
+      border-radius: 2px;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%) rotate(28deg);
+      transform-origin: 50% 13px;
+    }
+    .led-panel {
+      height: 30px;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      border-radius: 5px;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #334155;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+    .led-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+      animation: pulseLed 2.4s ease-in-out infinite;
+    }
+    .led-dots {
+      display: flex;
+      gap: 3px;
+    }
+    .led-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .led-dots span:nth-child(2) {
+      background: #38bdf8;
+      box-shadow: 0 0 5px #38bdf8;
+    }
+    .door-ring {
+      width: 158px;
+      height: 158px;
+      margin: 4px auto 0;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, #e2e8f0, #94a3b8, #f8fafc, #64748b, #e2e8f0);
+      padding: 13px;
+      box-shadow:
+        0 10px 22px rgba(15, 23, 42, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+    .door-ring::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 44px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #cbd5e1, #f8fafc);
+      box-shadow: -2px 0 4px rgba(15, 23, 42, 0.2);
+    }
+    .porthole {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 68%, #020617 100%);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.85);
+    }
+    .drum {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.16) 0 2px, transparent 2px 9px),
+        radial-gradient(circle at 50% 50%, #334155 0%, #1e293b 65%, #0f172a 100%);
+      animation: spinDrum 3.2s linear infinite;
+    }
+    .paddle {
+      position: absolute;
+      width: 12px;
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #475569, #94a3b8, #475569);
+      left: 50%;
+      top: 4px;
+      transform-origin: 50% 54px;
+    }
+    .paddle.p2 { transform: translateX(-50%) rotate(120deg); }
+    .paddle.p3 { transform: translateX(-50%) rotate(240deg); }
+    .paddle.p1 { transform: translateX(-50%) rotate(0deg); }
+    .water-back, .water-front {
+      position: absolute;
+      left: -35%;
+      width: 170%;
+      height: 82%;
+      top: 56%;
+      border-radius: 42%;
+    }
+    .water-back {
+      background: rgba(14, 165, 233, 0.42);
+      animation: wave 4.2s linear infinite;
+    }
+    .water-front {
+      top: 61%;
+      background: linear-gradient(180deg, rgba(186, 230, 253, 0.65) 0%, rgba(2, 132, 199, 0.72) 45%, rgba(12, 74, 110, 0.85) 100%);
+      animation: wave 2.8s linear infinite reverse;
+    }
+    .glass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(128deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 32%, transparent 48%, rgba(255, 255, 255, 0.14) 86%, transparent 100%);
+      pointer-events: none;
+    }
+    @keyframes spinDrum {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes wave {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .capsule-banner {
+      margin-top: 14px;
+      background: var(--mint-soft);
+      border: 1.5px solid #5eead4;
+      color: #115e59;
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-weight: 700;
+      font-size: 16.5px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .progress-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      transition: width 0.25s ease;
+    }
+    .card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step.done {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+    }
+    .check {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: transparent;
+      margin-top: 1px;
+      background: #ffffff;
+    }
+    .step.done .check {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 17.5px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .step-text {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .prep-list {
+      margin: 8px 0 0;
+      padding-left: 19px;
+      color: #334155;
+      font-size: 15.5px;
+    }
+    .prep-list li {
+      margin-bottom: 5px;
+    }
+    .prep-list li:last-child {
+      margin-bottom: 0;
+    }
+    .prog {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .prog:last-child { margin-bottom: 0; }
+    .prog strong {
+      display: block;
+      font-size: 16.5px;
+      color: #0369a1;
+      margin-bottom: 2px;
+    }
+    .prog span {
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+    .warn {
+      margin-top: 14px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: 18px;
+      padding: 15px 16px;
+      font-size: 16px;
+    }
+    .warn strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+    .warn ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+    .warn li { margin-bottom: 5px; }
+    .warn li:last-child { margin-bottom: 0; }
+    .back-wrap {
+      text-align: center;
+      margin: 24px 0 32px;
+    }
+    .back-btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="topbar">
+        <div class="brand">VipArenda.by • Minsk</div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="btnRu">RU</button>
+          <button type="button" class="lang-btn" id="btnEn">EN</button>
+        </div>
+      </div>
+      <h1 data-i18n="title">Стиральная машина KRONA</h1>
+      <p class="sub" data-i18n="sub">Встраиваемая • 1400 об/мин • ул. Левина, 1, кв. 192</p>
+      <div class="stage" aria-hidden="true">
+        <div class="washer">
+          <div class="fascia">
+            <div class="drawer">KRONA</div>
+            <div class="dial"></div>
+            <div class="led-panel">
+              <span class="led-time">0:45</span>
+              <span class="led-dots"><span></span><span></span><span></span></span>
+            </div>
+          </div>
+          <div class="door-ring">
+            <div class="porthole">
+              <div class="drum">
+                <div class="paddle p1"></div>
+                <div class="paddle p2"></div>
+                <div class="paddle p3"></div>
+              </div>
+              <div class="water-back"></div>
+              <div class="water-front"></div>
+              <div class="glass-glare"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="capsule-banner">
+      <span>💊</span>
+      <span data-i18n="capsule_only">Стираем только капсулой: кладите 1 капсулу прямо на дно пустого барабана под бельё. Выдвижной лоток слева не используется.</span>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-top">
+        <span data-i18n="prog_label">Готовность к запуску</span>
+        <span id="progText">0 / 5</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="steps_heading">Пошаговый запуск</h2>
+
+      <div class="step" data-step="1">
+        <div class="check">✓</div>
+        <div>
+          <div class="step-title" data-i18n="s1_t">1. Тщательно очистите и подготовьте вещи</div>
+          <div class="step-text" data-i18n="s1_d">Перед загрузкой обязательно проверьте каждую вещь — мелкий мусор и твёрдые предметы повреждают барабан и забивают сливной фильтр:</div>
+          <ul class="prep-list">
+            <li data-i18n="p1">Полностью выверните и опустошите все карманы: достаньте монеты, ключи, чеки, бумажные салфетки, заколки, наушники и скрепки.</li>
+            <li data-i18n="p2">Стряхните песок, крошки, нитки, шерсть животных и уличную грязь над ванной или корзиной (обувь и коврики с ворсом предварительно очистите щёткой).</li>
+            <li data-i18n="p3">Застегните молнии, крючки и кнопки, а пуговицы оставьте расстёгнутыми, чтобы они не оторвались при отжиме.</li>
+            <li data-i18n="p4">Выверните наизнанку джинсы, тёмные вещи и одежду с принтами; бюстгальтеры с косточками и мелкое бельё положите в мешочек для стирки.</li>
+            <li data-i18n="p5">Отделите белое от цветного и тёмного, чтобы ткани не полиняли.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="check">✓</div>
+        <div>
+          <div class="step-title" data-i18n="s2_t">2. Положите капсулу и загрузите бельё</div>
+          <div class="step-text" data-i18n="s2_d">Откройте мебельную дверцу шкафа и люк машинки. Положите 1 капсулу сухой рукой прямо в глубину пустого барабана, сверху свободно уложите вещи (не утрамбовывайте — оставьте сверху ладонь свободного места) и плотно закройте люк до щелчка.</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="check">✓</div>
+        <div>
+          <div class="step-title" data-i18n="s3_t">3. Выберите программу центральной ручкой</div>
+          <div class="step-text" data-i18n="s3_d">Поверните круглый переключатель по центру на нужный режим — на чёрном экране справа сразу загорится время стирки.</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="check">✓</div>
+        <div>
+          <div class="step-title" data-i18n="s4_t">4. При необходимости уточните параметры</div>
+          <div class="step-text" data-i18n="s4_d">Кнопками под чёрным экраном можно снизить температуру или обороты отжима (для обычной одежды удобно 30–40 °C и 800–1000 об/мин).</div>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="check">✓</div>
+        <div>
+          <div class="step-title" data-i18n="s5_t">5. Запустите стирку и дождитесь разблокировки</div>
+          <div class="step-text" data-i18n="s5_d">Нажмите кнопку «Старт / Пауза» справа под экраном. После окончания цикла подождите 1–2 минуты до щелчка замка, достаньте вещи и оставьте люк и дверцу шкафа слегка приоткрытыми для проветривания.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="progs_heading">Популярные программы</h2>
+      <div class="prog">
+        <strong data-i18n="pr1_t">Быстрая стирка (15–30 мин, 30 °C)</strong>
+        <span data-i18n="pr1_d">Для лёгкого освежения 1–2 кг почти чистых вещей (капсула лучше растворяется на цикле от 30 минут и 30–40 °C).</span>
+      </div>
+      <div class="prog">
+        <strong data-i18n="pr2_t">Смешанные ткани / Повседневная (40 °C)</strong>
+        <span data-i18n="pr2_d">Универсальный режим на каждый день для футболок, рубашек, домашней одежды и джинсов.</span>
+      </div>
+      <div class="prog">
+        <strong data-i18n="pr3_t">Хлопок (40–60 °C)</strong>
+        <span data-i18n="pr3_d">Для постельного белья, полотенец и плотных хлопковых вещей.</span>
+      </div>
+      <div class="prog">
+        <strong data-i18n="pr4_t">Деликатная / Шерсть (30 °C, низкий отжим)</strong>
+        <span data-i18n="pr4_d">Бережное вращение для трикотажа, шёлка и тонких тканей.</span>
+      </div>
+    </section>
+
+    <div class="warn">
+      <strong data-i18n="warn_title">Важно</strong>
+      <ul>
+        <li data-i18n="w1">Используйте только капсулы для стиральных машин-автоматов (1 капсула на обычную загрузку). Не кладите капсулу в выдвижной лоток слева.</li>
+        <li data-i18n="w2">Не насыпайте порошок и не наливайте средства для ручной стирки — они дают обильную пену и могут вызвать протечку.</li>
+        <li data-i18n="w3">Не запускайте короткий цикл в холодной воде (20 °C / 15 мин) с большой капсулой — оболочка может не успеть полностью раствориться.</li>
+      </ul>
+    </div>
+
+    <div class="back-wrap">
+      <a class="back-btn"
+         href="vizitka-levina-1-192-wow.html"
+         onclick="if(history.length>1){history.back();return false;}"
+         data-i18n="back">← Назад в визитку / Back</a>
+    </div>
+  </div>
+
+  <script>
+    const dict = {
+      ru: {
+        title: "Стиральная машина KRONA",
+        sub: "Встраиваемая • 1400 об/мин • ул. Левина, 1, кв. 192",
+        capsule_only: "Стираем только капсулой: кладите 1 капсулу прямо на дно пустого барабана под бельё. Выдвижной лоток слева не используется.",
+        prog_label: "Готовность к запуску",
+        steps_heading: "Пошаговый запуск",
+        s1_t: "1. Тщательно очистите и подготовьте вещи",
+        s1_d: "Перед загрузкой обязательно проверьте каждую вещь — мелкий мусор и твёрдые предметы повреждают барабан и забивают сливной фильтр:",
+        p1: "Полностью выверните и опустошите все карманы: достаньте монеты, ключи, чеки, бумажные салфетки, заколки, наушники и скрепки.",
+        p2: "Стряхните песок, крошки, нитки, шерсть животных и уличную грязь над ванной или корзиной (обувь и коврики с ворсом предварительно очистите щёткой).",
+        p3: "Застегните молнии, крючки и кнопки, а пуговицы оставьте расстёгнутыми, чтобы они не оторвались при отжиме.",
+        p4: "Выверните наизнанку джинсы, тёмные вещи и одежду с принтами; бюстгальтеры с косточками и мелкое бельё положите в мешочек для стирки.",
+        p5: "Отделите белое от цветного и тёмного, чтобы ткани не полиняли.",
+        s2_t: "2. Положите капсулу и загрузите бельё",
+        s2_d: "Откройте мебельную дверцу шкафа и люк машинки. Положите 1 капсулу сухой рукой прямо в глубину пустого барабана, сверху свободно уложите вещи (не утрамбовывайте — оставьте сверху ладонь свободного места) и плотно закройте люк до щелчка.",
+        s3_t: "3. Выберите программу центральной ручкой",
+        s3_d: "Поверните круглый переключатель по центру на нужный режим — на чёрном экране справа сразу загорится время стирки.",
+        s4_t: "4. При необходимости уточните параметры",
+        s4_d: "Кнопками под чёрным экраном можно снизить температуру или обороты отжима (для обычной одежды удобно 30–40 °C и 800–1000 об/мин).",
+        s5_t: "5. Запустите стирку и дождитесь разблокировки",
+        s5_d: "Нажмите кнопку «Старт / Пауза» справа под экраном. После окончания цикла подождите 1–2 минуты до щелчка замка, достаньте вещи и оставьте люк и дверцу шкафа слегка приоткрытыми для проветривания.",
+        progs_heading: "Популярные программы",
+        pr1_t: "Быстрая стирка (15–30 мин, 30 °C)",
+        pr1_d: "Для лёгкого освежения 1–2 кг почти чистых вещей (капсула лучше растворяется на цикле от 30 минут и 30–40 °C).",
+        pr2_t: "Смешанные ткани / Повседневная (40 °C)",
+        pr2_d: "Универсальный режим на каждый день для футболок, рубашек, домашней одежды и джинсов.",
+        pr3_t: "Хлопок (40–60 °C)",
+        pr3_d: "Для постельного белья, полотенец и плотных хлопковых вещей.",
+        pr4_t: "Деликатная / Шерсть (30 °C, низкий отжим)",
+        pr4_d: "Бережное вращение для трикотажа, шёлка и тонких тканей.",
+        warn_title: "Важно",
+        w1: "Используйте только капсулы для стиральных машин-автоматов (1 капсула на обычную загрузку). Не кладите капсулу в выдвижной лоток слева.",
+        w2: "Не насыпайте порошок и не наливайте средства для ручной стирки — они дают обильную пену и могут вызвать протечку.",
+        w3: "Не запускайте короткий цикл в холодной воде (20 °C / 15 мин) с большой капсулой — оболочка может не успеть полностью раствориться.",
+        back: "← Назад в визитку / Back"
+      },
+      en: {
+        title: "KRONA Washing Machine",
+        sub: "Built-in • 1400 rpm • 1 Levina St., apt. 192",
+        capsule_only: "Use laundry pods only: place 1 pod directly at the bottom of the empty drum under the clothes. Do not use the left pull-out drawer.",
+        prog_label: "Ready to start",
+        steps_heading: "Step-by-step start",
+        s1_t: "1. Thoroughly clean and prep your laundry",
+        s1_d: "Check every garment before loading — debris and hard objects can damage the drum and clog the drain filter:",
+        p1: "Turn out and empty all pockets completely: remove coins, keys, receipts, tissues, hairpins, earbuds, and paperclips.",
+        p2: "Shake off sand, crumbs, loose threads, pet hair, and street dirt over the tub or bin (brush off heavy dirt first).",
+        p3: "Close zippers, hooks, and snaps, while leaving buttons unbuttoned so they do not tear off during spinning.",
+        p4: "Turn jeans, dark garments, and printed clothes inside out; place underwire bras and small delicates in a laundry bag.",
+        p5: "Separate whites from colors and darks to prevent dye transfer.",
+        s2_t: "2. Add 1 pod and load clothes",
+        s2_d: "Open the cabinet door and the washer door. With dry hands, place 1 pod deep inside the empty drum, loosely load clothes on top (leave a hand-width of space at the top), and shut the door until it clicks.",
+        s3_t: "3. Pick a cycle with the center dial",
+        s3_d: "Turn the center dial to the desired cycle — the remaining time will light up on the black display on the right.",
+        s4_t: "4. Adjust options if needed",
+        s4_d: "Use the buttons under the black display to adjust temperature or spin speed (30–40 °C and 800–1000 rpm work well for everyday clothes).",
+        s5_t: "5. Start and wait for unlock",
+        s5_d: "Press Start / Pause on the right under the display. When finished, wait 1–2 minutes for the lock click, unload, and leave the washer and cabinet doors slightly ajar to air out.",
+        progs_heading: "Popular cycles",
+        pr1_t: "Quick Wash (15–30 min, 30 °C)",
+        pr1_d: "For lightly refreshing 1–2 kg of clothes (pods dissolve best on cycles of 30+ min at 30–40 °C).",
+        pr2_t: "Mixed / Daily (40 °C)",
+        pr2_d: "Everyday cycle for T-shirts, shirts, loungewear, and jeans.",
+        pr3_t: "Cotton (40–60 °C)",
+        pr3_d: "For bed linen, towels, and sturdy cotton items.",
+        pr4_t: "Delicate / Wool (30 °C, low spin)",
+        pr4_d: "Gentle tumbling for knitwear, silk, and fine fabrics.",
+        warn_title: "Important",
+        w1: "Use automatic washing machine pods only (1 pod per regular load). Never place a pod in the left dispenser drawer.",
+        w2: "Do not add powder or hand-wash detergent — excess suds can cause leaks.",
+        w3: "Avoid cold 15-minute / 20 °C cycles with a large pod, as the film may not dissolve completely.",
+        back: "← Back to apartment card"
+      }
+    };
+
+    const btnRu = document.getElementById("btnRu");
+    const btnEn = document.getElementById("btnEn");
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      btnRu.classList.toggle("active", lang === "ru");
+      btnEn.classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    }
+    btnRu.addEventListener("click", () => setLang("ru"));
+    btnEn.addEventListener("click", () => setLang("en"));
+
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const barFill = document.getElementById("barFill");
+    const progText = document.getElementById("progText");
+    let resetTimer = null;
+
+    function updateProgress() {
+      const done = steps.filter((s) => s.classList.contains("done")).length;
+      progText.textContent = done + " / " + steps.length;
+      barFill.style.width = (done / steps.length) * 100 + "%";
+    }
+
+    function scheduleReset() {
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        steps.forEach((s) => s.classList.remove("done"));
+        updateProgress();
+      }, 5 * 60 * 1000);
+    }
+
+    steps.forEach((step) => {
+      step.addEventListener("click", () => {
+        step.classList.toggle("done");
+        updateProgress();
+        scheduleReset();
+      });
+    });
+
+    window.addEventListener("beforeunload", () => {
+      steps.forEach((s) => s.classList.remove("done"));
+    });
+  </script>
+</body>
+</html>
