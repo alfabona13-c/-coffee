@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Телевизор Thomson и ZALA — Немига, 42–67.1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 50%, #f8fafc 100%);
+      color: #0f172a;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.22);
+      position: relative;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+    .lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      opacity: 0.94;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .remotes {
+      display: table;
+      width: 100%;
+      border-spacing: 10px 0;
+      margin: 0 -10px;
+    }
+    .remote-box {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      border-radius: 16px;
+      padding: 14px 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .remote-box.tv {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+    .remote-box.zala {
+      border-color: #2dd4bf;
+      background: #f0fdfa;
+    }
+    .remote-tag {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      color: #0369a1;
+    }
+    .remote-box.zala .remote-tag {
+      color: #0f766e;
+    }
+    .remote-text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .led-row {
+      display: table;
+      width: 100%;
+      border-spacing: 0 10px;
+      margin: -6px 0;
+    }
+    .led-item {
+      display: table-row;
+    }
+    .led-dot-cell {
+      display: table-cell;
+      width: 34px;
+      vertical-align: top;
+      padding-top: 4px;
+    }
+    .led-dot {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+    .led-dot.red {
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+    }
+    .led-dot.green {
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+    }
+    .led-text {
+      display: table-cell;
+      vertical-align: top;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    video {
+      width: 100%;
+      border-radius: 14px;
+      background: #0f172a;
+      display: block;
+    }
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-bar {
+      background: linear-gradient(90deg, #0284c7 0%, #10b981 100%);
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .step {
+      display: block;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step.done {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .step input {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      vertical-align: middle;
+      accent-color: #16a34a;
+    }
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .step-desc {
+      margin: 6px 0 0 30px;
+      font-size: 16px;
+      color: #334155;
+    }
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="top-row">
+        <span class="brand">VIPARENDA.BY • MINSK</span>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </div>
+      <h1 data-ru="📺 Телевизор Thomson и ZALA" data-en="📺 Thomson TV &amp; ZALA Box">📺 Телевизор Thomson и ZALA</h1>
+      <p class="subtitle" data-ru="ул. Немига, 42, кв. 67.1 • Android TV" data-en="Nemiga St. 42, apt. 67.1 • Android TV">ул. Немига, 42, кв. 67.1 • Android TV</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-ru="Главное правило двух пультов" data-en="Main rule for two remotes">Главное правило двух пультов</h2>
+      <div class="remotes">
+        <div class="remote-box tv">
+          <div class="remote-tag" data-ru="Пульт от ТВ Thomson" data-en="Thomson TV remote">Пульт от ТВ Thomson</div>
+          <p class="remote-text" data-ru="Только <strong>включить и выключить</strong> телевизор кнопкой питания («Сеть»)." data-en="Only to turn the TV <strong>on and off</strong> with the Power button.">Только <strong>включить и выключить</strong> телевизор кнопкой питания («Сеть»).</p>
+        </div>
+        <div class="remote-box zala">
+          <div class="remote-tag" data-ru="Пульт от ZALA" data-en="ZALA remote">Пульт от ZALA</div>
+          <p class="remote-text" data-ru="<strong>Всё остальное:</strong> каналы и громкость стрелочками вверх-вниз по бокам от круглого джойстика." data-en="<strong>Everything else:</strong> channels and volume using the up/down arrows on both sides of the round center pad."><strong>Всё остальное:</strong> каналы и громкость стрелочками вверх-вниз по бокам от круглого джойстика.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-ru="Лампочка на приставке ZALA" data-en="Indicator light on the ZALA box">Лампочка на приставке ZALA</h2>
+      <div class="led-row">
+        <div class="led-item">
+          <div class="led-dot-cell"><span class="led-dot red"></span></div>
+          <div class="led-text" data-ru="<strong>Горит красная лампочка:</strong> нажмите красную кнопку на пульте приставки и дождитесь, пока <strong>на приставке загорится зелёная лампочка</strong>." data-en="<strong>Red light is on:</strong> press the red button on the ZALA remote and wait until the <strong>green light turns on on the box</strong>."><strong>Горит красная лампочка:</strong> нажмите красную кнопку на пульте приставки и дождитесь, пока <strong>на приставке загорится зелёная лампочка</strong>.</div>
+        </div>
+        <div class="led-item">
+          <div class="led-dot-cell"><span class="led-dot green"></span></div>
+          <div class="led-text" data-ru="<strong>Загорелась зелёная лампочка на приставке:</strong> приставка готова к работе — если телевизор выключен, просто включите его пультом от ТВ." data-en="<strong>Green light is on on the box:</strong> the box is ready — if the TV is off, simply turn it on with the TV remote."><strong>Загорелась зелёная лампочка на приставке:</strong> приставка готова к работе — если телевизор выключен, просто включите его пультом от ТВ.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-ru="Короткое видео" data-en="Quick video guide">Короткое видео</h2>
+      <video src="tv-nemiga.mp4" controls autoplay muted loop playsinline></video>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-ru="Пошаговый запуск" data-en="Step-by-step start">Пошаговый запуск</h2>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <label class="step">
+        <input type="checkbox" class="chk">
+        <span class="step-title" data-ru="1. Проверьте лампочку на приставке" data-en="1. Check the light on the ZALA box">1. Проверьте лампочку на приставке</span>
+        <p class="step-desc" data-ru="Если горит красная — нажмите красную кнопку на приставке/пульте ZALA и убедитесь, что на приставке загорелась зелёная лампочка." data-en="If it is red, press the red button on the ZALA box/remote and make sure the green light turns on on the box.">Если горит красная — нажмите красную кнопку на приставке/пульте ZALA и убедитесь, что на приставке загорелась зелёная лампочка.</p>
+      </label>
+
+      <label class="step">
+        <input type="checkbox" class="chk">
+        <span class="step-title" data-ru="2. Включите телевизор Thomson" data-en="2. Turn on the Thomson TV">2. Включите телевизор Thomson</span>
+        <p class="step-desc" data-ru="Когда на приставке горит зелёная лампочка, нажмите кнопку питания («Сеть») на телевизионном пульте." data-en="Once the green light is on on the box, press the Power button on the Thomson TV remote.">Когда на приставке горит зелёная лампочка, нажмите кнопку питания («Сеть») на телевизионном пульте.</p>
+      </label>
+
+      <label class="step">
+        <input type="checkbox" class="chk">
+        <span class="step-title" data-ru="3. Отложите пульт от ТВ" data-en="3. Put the TV remote aside">3. Отложите пульт от ТВ</span>
+        <p class="step-desc" data-ru="На экране появится надпись ZALA или сразу включится телеканал. Пульт от ТВ понадобится снова только для выключения." data-en="The ZALA logo or a live TV channel will appear. You only need the TV remote again to turn the TV off.">На экране появится надпись ZALA или сразу включится телеканал. Пульт от ТВ понадобится снова только для выключения.</p>
+      </label>
+
+      <label class="step">
+        <input type="checkbox" class="chk">
+        <span class="step-title" data-ru="4. Каналы и громкость — пультом ZALA" data-en="4. Channels &amp; volume on the ZALA remote">4. Каналы и громкость — пультом ZALA</span>
+        <p class="step-desc" data-ru="Нажимайте стрелочки вверх-вниз, расположенные на пульте ZALA по обе стороны от круглого джойстика в середине." data-en="Use the up and down arrow buttons on both sides of the round center pad on the ZALA remote.">Нажимайте стрелочки вверх-вниз, расположенные на пульте ZALA по обе стороны от круглого джойстика в середине.</p>
+      </label>
+    </div>
+
+    <a class="back-btn" href="vizitka-nemiga-42-67-1-wow.html" data-ru="← Назад в визитку квартиры" data-en="← Back to apartment card">← Назад в визитку квартиры</a>
+  </div>
+
+  <script>
+    (function () {
+      var lang = 'ru';
+      var langBtn = document.getElementById('langBtn');
+      var nodes = document.querySelectorAll('[data-ru][data-en]');
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'ru' ? 'en' : 'ru';
+        langBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
+        nodes.forEach(function (el) {
+          el.innerHTML = el.getAttribute('data-' + lang);
+        });
+      });
+
+      var checks = document.querySelectorAll('.chk');
+      var bar = document.getElementById('progressBar');
+      var timer = null;
+      function update() {
+        var done = 0;
+        checks.forEach(function (c) {
+          c.parentElement.classList.toggle('done', c.checked);
+          if (c.checked) done++;
+        });
+        bar.style.width = (done / checks.length * 100) + '%';
+        clearTimeout(timer);
+        if (done > 0) {
+          timer = setTimeout(function () {
+            checks.forEach(function (c) {
+              c.checked = false;
+              c.parentElement.classList.remove('done');
+            });
+            bar.style.width = '0%';
+          }, 5 * 60 * 1000);
+        }
+      }
+      checks.forEach(function (c) {
+        c.addEventListener('change', update);
+      });
+    })();
+  </script>
+</body>
+</html>
